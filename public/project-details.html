@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore project information from Melke Properties in Addis Ababa.">
+  <meta name="robots" content="index,follow">
+  <title>Project details | Melke Properties</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <main class="container" style="padding-block:3rem">
+    <a href="/projects.html">← Projects</a>
+    <article id="project-detail" aria-live="polite"><h1>Project details</h1><p>Loading published project information…</p></article>
+  </main>
+  <script type="module">
+    import { getProjectBySlug, getProjectProperties } from '/js/projects.js';
+    const root = document.querySelector('#project-detail');
+    const slug = new URLSearchParams(location.search).get('slug');
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    if (!slug) root.innerHTML = '<h1>Project details</h1><p>Select a project from the projects page.</p>';
+    else {
+      const {data, error} = await getProjectBySlug(slug);
+      if (error || !data) root.innerHTML = '<h1>Project unavailable</h1><p>This project may not be published yet.</p>';
+      else {
+        const {data: homes} = await getProjectProperties(data.id);
+        root.innerHTML = `<h1>${esc(data.name)}</h1><p>${esc(data.location || 'Location to be confirmed')}</p>${data.main_image ? `<img src="${esc(data.main_image)}" alt="${esc(data.name)} project" style="max-width:100%;height:auto" loading="lazy">` : ''}<p>${esc(data.description || 'Project information will be added when confirmed.')}</p><h2>Published properties</h2>${homes?.length ? `<ul>${homes.map(home => `<li><a href="/property-details.html?id=${encodeURIComponent(home.id)}">${esc(home.title)}</a> · ${esc(home.availability)}</li>`).join('')}</ul>` : '<p>No published properties are available yet.</p>'}<p><a href="/contact.html">Contact Melke Properties</a></p>`;
+      }
+    }
+  </script>
+</body>
+</html>

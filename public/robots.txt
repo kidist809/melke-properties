@@ -1,0 +1,10 @@
+# Robots.txt for Melke Properties
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /.env
+Disallow: /assets/private/
+
+# Sitemap
+Sitemap: https://melkeproperties.com/sitemap.xml
