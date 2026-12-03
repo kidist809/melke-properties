@@ -55,7 +55,11 @@ export async function deleteImage(imageUrl) {
   if (imageUrl.includes('supabase')) {
     const parts = imageUrl.split('/storage/v1/object/public/');
     if (parts.length > 1) {
-      path = parts[1].split('?')[0];
+      const objectPath = parts[1].split('?')[0];
+      const bucketPrefix = `${STORAGE_BUCKET}/`;
+      path = objectPath.startsWith(bucketPrefix)
+        ? objectPath.slice(bucketPrefix.length)
+        : objectPath;
     }
   }
   

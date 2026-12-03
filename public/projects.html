@@ -1133,6 +1133,47 @@ ul { list-style: none; margin: 0; padding: 0; }
         linear-gradient(90deg, rgba(13, 20, 30, .95) 0%, rgba(13, 20, 30, .72) 60%, rgba(13, 20, 30, .45) 100%),
         url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=2000&q=85');
 }
+.page-header--properties {
+    background-image:
+        linear-gradient(90deg, rgba(13, 20, 30, .95) 0%, rgba(13, 20, 30, .72) 60%, rgba(13, 20, 30, .45) 100%),
+        url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85');
+}
+.page-header--gallery {
+    background-image:
+        linear-gradient(90deg, rgba(13, 20, 30, .95) 0%, rgba(13, 20, 30, .72) 60%, rgba(13, 20, 30, .45) 100%),
+        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85');
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 42px;
+}
+.filter-btn {
+    padding: 9px 18px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    background: var(--white);
+    font-size: .8rem;
+    font-weight: 600;
+    line-height: 1.3;
+    transition: color var(--t), background var(--t), border-color var(--t), transform var(--t);
+}
+.filter-btn:hover {
+    color: var(--ink);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+.filter-btn.active {
+    color: var(--white);
+    background: var(--ink);
+    border-color: var(--ink);
+}
+
+.property-card[hidden] { display: none; }
 
 .breadcrumb {
     padding: 16px 0;
@@ -1259,6 +1300,323 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 .about__block-icon svg { width: 22px; height: 22px; }
 .about__block p { margin-bottom: 0; }
+
+/* =============================================================
+   Gallery
+   ============================================================= */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.gallery-item { margin: 0; }
+.gallery-item[hidden] { display: none; }
+.gallery-item__trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--ink-2), var(--ink-3));
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    aspect-ratio: 4 / 3;
+}
+.gallery-item__trigger img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .65s var(--ease), opacity var(--t);
+}
+.gallery-item__trigger img.img--failed { opacity: 0; }
+.gallery-item__trigger:hover img { transform: scale(1.07); }
+.gallery-item__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 22px;
+    color: var(--white);
+    text-align: left;
+    background: linear-gradient(180deg, transparent 40%, rgba(9, 14, 22, .82) 100%);
+    opacity: 0;
+    transition: opacity var(--t);
+}
+.gallery-item__trigger:hover .gallery-item__overlay,
+.gallery-item__trigger:focus-visible .gallery-item__overlay { opacity: 1; }
+.gallery-item__overlay strong {
+    font-family: var(--font-head);
+    font-size: 1.1rem;
+}
+.gallery-item__type {
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: var(--ink);
+    background: var(--gold);
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.gallery-item figcaption {
+    padding: 12px 2px 0;
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    padding: 80px 20px 40px;
+    background: rgba(7, 11, 17, .92);
+    backdrop-filter: blur(8px);
+}
+.lightbox[hidden] { display: none; }
+.lightbox__close {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 50%;
+    color: var(--white);
+    background: rgba(255, 255, 255, .06);
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color var(--t), background var(--t);
+}
+.lightbox__close:hover { color: var(--gold); background: rgba(255, 255, 255, .12); }
+.lightbox__figure { margin: 0; max-width: min(1000px, 100%); text-align: center; }
+.lightbox__image {
+    display: block;
+    width: 100%;
+    max-height: 72vh;
+    object-fit: contain;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+}
+.lightbox__caption {
+    margin-top: 18px;
+    color: var(--white);
+    font-family: var(--font-head);
+    font-size: 1.35rem;
+}
+.lightbox__link { margin-top: 18px; }
+
+/* =============================================================
+   Property details
+   ============================================================= */
+.page-header--details {
+    background-image:
+        linear-gradient(90deg, rgba(13, 20, 30, .95) 0%, rgba(13, 20, 30, .72) 60%, rgba(13, 20, 30, .45) 100%),
+        url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85');
+}
+
+.property-detail { display: block; }
+
+.detail-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, .9fr);
+    gap: 46px;
+    align-items: start;
+}
+
+.detail-gallery__main {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--ink-2), var(--ink-3));
+    box-shadow: var(--shadow-md);
+}
+.detail-gallery__main img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    object-fit: cover;
+}
+.detail-gallery__main img.img--failed { opacity: 0; }
+.detail-gallery__badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    color: var(--ink);
+    background: var(--gold);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.detail-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+.detail-thumb {
+    width: 86px;
+    height: 64px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--ink-2);
+    cursor: pointer;
+    opacity: .65;
+    transition: opacity var(--t), border-color var(--t), transform var(--t);
+}
+.detail-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.detail-thumb:hover,
+.detail-thumb.active { opacity: 1; border-color: var(--gold); transform: translateY(-2px); }
+
+.detail-summary {
+    padding: 32px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+.detail-summary__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.detail-tag {
+    padding: 6px 12px;
+    border-radius: 999px;
+    color: var(--white);
+    background: var(--ink);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.detail-tag--outline {
+    color: var(--gold-dark);
+    background: transparent;
+    border: 1px solid var(--gold-soft);
+}
+.detail-summary__title {
+    margin-bottom: 10px;
+    font-family: var(--font-head);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    line-height: 1.15;
+}
+.detail-summary__location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    color: var(--muted);
+    font-size: .85rem;
+}
+.detail-summary__location svg { color: var(--gold); flex: none; }
+
+.detail-price {
+    margin-bottom: 24px;
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+.detail-price small {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.detail-price strong {
+    font-family: var(--font-head);
+    font-size: 2rem;
+    color: var(--gold-dark);
+}
+
+.detail-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+.detail-meta div {
+    padding: 14px 10px;
+    text-align: center;
+    background: var(--cream);
+    border-radius: 10px;
+}
+.detail-meta span {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: .66rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+.detail-meta strong { font-size: 1rem; }
+
+.detail-summary__section { margin-bottom: 24px; }
+.detail-summary__section h3 {
+    margin-bottom: 8px;
+    font-family: var(--font-head);
+    font-size: 1.15rem;
+}
+.detail-summary__section p { color: var(--muted); line-height: 1.8; font-size: .88rem; }
+
+.detail-specs { margin: 0 0 26px; }
+.detail-specs > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: .82rem;
+}
+.detail-specs dt { color: var(--muted); }
+.detail-specs dd { margin: 0; font-weight: 600; text-align: right; }
+.detail-summary__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.detail-features { margin-top: 80px; }
+.detail-features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+.detail-related { margin-top: 80px; }
+
+.detail-state {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 60px 32px;
+    text-align: center;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+.detail-state__icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    color: var(--gold-dark);
+    background: var(--cream);
+    border-radius: 50%;
+    font-size: 1.8rem;
+}
+.detail-state h2 { margin-bottom: 12px; font-family: var(--font-head); }
+.detail-state p { margin-bottom: 24px; color: var(--muted); }
 
 /* =============================================================
    Melke Properties — Responsive Adjustments
@@ -1434,6 +1792,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 @media (max-width: 900px) {
     .about-grid { grid-template-columns: 1fr; gap: 48px; }
     .about__image::before { inset: -12px 12px 12px -12px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 640px) {
@@ -1457,6 +1816,15 @@ ul { list-style: none; margin: 0; padding: 0; }
     .about__block { padding-left: 58px; }
     .about__block-icon { width: 44px; height: 44px; }
     .about__content h3 { font-size: 1.35rem; }
+
+    .filter-bar { gap: 8px; margin-bottom: 30px; }
+    .filter-btn { padding: 8px 14px; font-size: .75rem; }
+
+    .gallery-grid { grid-template-columns: 1fr; gap: 18px; }
+    .gallery-item__overlay { padding: 18px; opacity: 1; }
+    .lightbox { padding: 70px 14px 30px; }
+    .lightbox__close { top: 14px; right: 14px; width: 40px; height: 40px; }
+    .lightbox__caption { font-size: 1.1rem; }
 }
 
 @media (max-width: 380px) {
@@ -1464,6 +1832,28 @@ ul { list-style: none; margin: 0; padding: 0; }
     .stat { padding-bottom: 14px; border-bottom: 1px solid var(--border); }
     .stat:nth-child(3) { grid-column: auto; }
     .about__block { padding-left: 0; padding-top: 62px; }
+}
+
+/* ---------- Property details ---------- */
+@media (max-width: 1000px) {
+    .detail-hero { grid-template-columns: 1fr; gap: 32px; }
+    .detail-features-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+    .detail-summary { padding: 24px 20px; }
+    .detail-summary__title { font-size: 1.7rem; }
+    .detail-price strong { font-size: 1.7rem; }
+    .detail-thumb { width: 70px; height: 54px; }
+    .detail-features-grid { grid-template-columns: 1fr; gap: 16px; }
+    .detail-features, .detail-related { margin-top: 60px; }
+    .detail-state { padding: 44px 20px; }
+}
+
+@media (max-width: 380px) {
+    .detail-meta { grid-template-columns: 1fr; }
+    .detail-meta div { display: flex; justify-content: space-between; text-align: left; }
+    .detail-meta span { margin-bottom: 0; }
 }
 
     </style>
@@ -1518,7 +1908,7 @@ ul { list-style: none; margin: 0; padding: 0; }
             <div class="page-header__content">
                 <span class="page-header__eyebrow">// Our work</span>
                 <h1 data-i18n="projects_title">Our Projects</h1>
-                <p data-i18n="projects_subtitle">Exceptional Developments</p>
+                <p data-i18n="projects_subtitle">Bole Atlas &amp; Kazanchis</p>
             </div>
         </div>
     </section>
@@ -1540,7 +1930,9 @@ ul { list-style: none; margin: 0; padding: 0; }
             <div class="section-header">
                 <span class="section-header__eyebrow">// Portfolio</span>
                 <h2 data-i18n="projects_page_title">Developments That Define Us</h2>
-                <p data-i18n="projects_page_desc">Browse projects published by Melke Properties.</p>
+                <p data-i18n="projects_page_desc">
+                    Explore our residential and mixed-use developments in Bole Atlas and Kazanchis, Addis Ababa.
+                </p>
             </div>
 
             <div class="project-grid" id="projects-container" aria-live="polite" aria-busy="true">
@@ -1651,39 +2043,512 @@ ul { list-style: none; margin: 0; padding: 0; }
 
     <!-- Scripts -->
     <script type="module">
-        import { getProjects, renderProjectsGrid } from './js/projects.js';
-        import { setLanguage, t } from './js/translations.js';
-        import './js/main.js';
+import { getImageUrl, supabase } from './js/supabase.js';
 
-        try {
-            const savedLanguage = localStorage.getItem('melke-lang');
-            if (savedLanguage) setLanguage(savedLanguage);
-        } catch (_) {
-            // Storage may be unavailable; the default language remains English.
+const escapeHtml = (value = '') => String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+
+function projectCategoryLabel(category) {
+    const value = String(category || '');
+    const isAmharic = document.documentElement.lang === 'am';
+    if (value === 'ቪላ' || value.toLowerCase() === 'villa') return isAmharic ? 'ቪላ' : 'Villa';
+    if (value === 'አፓርታማ' || value.toLowerCase() === 'apartment') return isAmharic ? 'አፓርታማ' : 'Apartment';
+    return value;
+}
+
+/**
+ * @param {{ featured?: boolean, limit?: number }} options
+ * @returns {Promise<{ data: Array, error: Error|null }>}
+ */
+async function getProjects({ featured = false, limit = 6 } = {}) {
+    let query = supabase.from('projects')
+        .select('id, name, slug, category, location, description, main_image, gallery_images, status, featured, price, negotiable, bedrooms, showers, area')
+        .in('status', ['active', 'completed'])
+        .order('created_at', { ascending: false });
+
+    if (featured) query = query.eq('featured', true);
+    if (limit) query = query.limit(limit);
+
+    const { data, error } = await query;
+    if (error) {
+        console.error('Unable to load public projects:', error);
+        return { data: [], error };
+    }
+
+    return {
+        data: (data || []).map((project) => ({
+            ...project,
+            title: project.name,
+            image: getImageUrl(project.main_image),
+            link: `project-details.html?slug=${encodeURIComponent(project.slug || '')}`
+        })),
+        error: null
+    };
+}
+
+function renderProjectsGrid(projects = [], container) {
+    if (!container) return;
+
+    if (!projects.length) {
+        container.innerHTML = '<p class="empty-state">No projects to show yet.</p>';
+        return;
+    }
+
+    container.innerHTML = projects.map((project) => `
+        <article class="project-card">
+            <div class="project-card__media">
+                <img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)}" loading="lazy">
+                <span class="project-card__tag">${escapeHtml(projectCategoryLabel(project.category))}</span>
+            </div>
+            <div class="project-card__body">
+                <span class="card__eyebrow">📍 ${escapeHtml(project.location)}</span>
+                <h3 class="card__title">${escapeHtml(project.title)}</h3>
+                <p class="card__text">${escapeHtml(project.description)}</p>
+                <a class="card__link" href="${escapeHtml(project.link)}">
+                    Discover project <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </article>
+    `).join('');
+
+    document.dispatchEvent(new CustomEvent('content:rendered', { detail: { type: 'projects' } }));
+}
+
+/* =============================================================
+   Melke Properties — Interactions & translations
+   ============================================================= */
+
+const CONTACT = {
+    phone: '+251 91 100 0000',
+    phoneHref: 'tel:+251911000000',
+    email: 'info@melkeproperties.com',
+    emailHref: 'mailto:info@melkeproperties.com',
+    telegram: 'https://t.me/melkeproperties'
+};
+
+const YEAR = new Date().getFullYear();
+
+const DICT = {
+    en: {
+        nav_home: 'Home',
+        nav_about: 'About Us',
+        nav_projects: 'Projects',
+        nav_properties: 'Properties',
+        nav_gallery: 'Gallery',
+        nav_contact: 'Contact',
+        contact_title: 'Contact Us',
+        contact_subtitle: 'Get in Touch',
+        contact_phone: 'Phone',
+        contact_email: 'Email',
+        contact_telegram: 'Telegram',
+        contact_address: 'Address',
+        contact_send_message: 'Send us a Message',
+        contact_info_title: 'We Would Love to Hear From You',
+        contact_info_text: 'Tell us what you are looking for and our team will get back to you shortly.',
+        contact_success: 'Thank you! We will contact you soon.',
+        form_name: 'Name',
+        form_email: 'Email',
+        form_phone: 'Phone',
+        form_subject: 'Subject',
+        form_message: 'Message',
+        form_submit: 'Send Message',
+        hero_subtitle: 'Premium Real Estate',
+        hero_title_html: 'Find Your <em>Dream Home</em> in Addis Ababa',
+        hero_description: 'Discover exceptional properties and luxury apartments in prime locations across the city.',
+        hero_btn_explore: 'Explore Properties',
+        hero_btn_contact: 'Contact Us',
+        hero_stat_1: 'Years of Experience',
+        hero_stat_2: 'Homes Delivered',
+        hero_stat_3: 'Client Satisfaction',
+        hero_scroll: 'Scroll to explore',
+        projects_title: 'Our Projects',
+        projects_subtitle: 'Bole Atlas & Kazanchis',
+        project_view_details: 'View All Projects',
+        properties_title: 'Featured Properties',
+        properties_subtitle: 'Find Your Perfect Home',
+        property_view_all: 'View All Properties',
+        features_title: 'Why Choose Us',
+        features_subtitle: 'Excellence in Real Estate',
+        feature_1_title: 'Prime Locations',
+        feature_1_desc: 'Properties in the most sought-after areas of Addis Ababa.',
+        feature_2_title: 'Quality Construction',
+        feature_2_desc: 'High-quality materials and expert craftsmanship in every project.',
+        feature_3_title: 'Transparent Pricing',
+        feature_3_desc: 'Clear and honest pricing with no hidden costs.',
+        feature_4_title: 'Expert Guidance',
+        feature_4_desc: 'Professional support throughout your property journey.',
+        feature_5_title: 'Legal Security',
+        feature_5_desc: 'All properties come with complete legal documentation.',
+        feature_6_title: 'After-Sales Service',
+        feature_6_desc: 'Continued support even after you move in.',
+        contact_cta_title: 'Ready to Find Your Dream Home?',
+        contact_cta_description: 'Contact us today and let our experts help you find the perfect property.',
+        contact_cta_button: 'Contact Us Now',
+        footer_description: 'Your trusted partner in finding the perfect property in Addis Ababa.',
+        footer_quick_links: 'Quick Links',
+        footer_about: 'About',
+        footer_contact: 'Contact',
+        footer_copyright: `© ${YEAR} Melke Properties. All rights reserved.`,
+        breadcrumb_home: 'Home',
+        projects_page_title: 'Developments That Define Us',
+        projects_page_desc: 'Explore our residential and mixed-use developments in Bole Atlas and Kazanchis, Addis Ababa.',
+        properties_page_title: 'Homes Worth Coming Home To',
+        properties_page_desc: 'A curated selection of apartments, villas and penthouses across Addis Ababa.',
+        filter_all: 'All',
+        filter_apartment: 'Apartments',
+        filter_villa: 'Villas',
+        filter_penthouse: 'Penthouses',
+        filter_townhouse: 'Townhouses',
+        filter_loft: 'Lofts',
+        gallery_subtitle: 'See What We Build',
+        gallery_page_title: 'A Closer Look',
+        gallery_page_desc: 'Photographs from our published projects and available homes.',
+        gallery_filter_all: 'All Photos',
+        gallery_filter_projects: 'Projects',
+        gallery_filter_properties: 'Properties',
+        gallery_type_project: 'Project',
+        gallery_type_property: 'Property',
+        gallery_view_details: 'View details',
+        detail_page_title: 'Property Details',
+        detail_page_subtitle: 'A Closer Look at This Home',
+        detail_breadcrumb: 'Property Details',
+        about_subtitle: 'Your Trusted Real Estate Partner',
+        about_title: 'About Melke Properties',
+        about_description_1: 'Melke Properties is a leading real estate company in Addis Ababa, specializing in premium residential properties and luxury apartments.',
+        about_description_2: 'With years of experience and a commitment to excellence, we help clients find their perfect home in the most desirable locations across the city.',
+        about_stat_1: 'Years Experience',
+        about_stat_2: 'Happy Clients',
+        about_stat_3: 'Projects Completed',
+        about_mission_title: 'Our Mission',
+        about_mission_text: 'To provide exceptional real estate services and help families find their dream homes.',
+        about_vision_title: 'Our Vision',
+        about_vision_text: 'To be the most trusted and preferred real estate company in Ethiopia.',
+        values_title: 'Our Values',
+        values_subtitle: 'What We Stand For',
+        value_1_title: 'Integrity',
+        value_1_desc: 'We conduct business with honesty and transparency.',
+        value_2_title: 'Excellence',
+        value_2_desc: 'We strive for excellence in everything we do.',
+        value_3_title: 'Customer Focus',
+        value_3_desc: "Our clients' satisfaction is our top priority."
+    },
+    am: {
+        nav_home: 'ቤት',
+        nav_about: 'ስለ እኛ',
+        nav_projects: 'ፕሮጀክቶች',
+        nav_properties: 'ንብረቶች',
+        nav_gallery: 'ጋለሪ',
+        nav_contact: 'እኛን ያግኙ',
+        contact_title: 'እኛን ያግኙ',
+        contact_subtitle: 'ያነጋግሩን',
+        contact_phone: 'ስልክ',
+        contact_email: 'ኢሜይል',
+        contact_telegram: 'ቴሌግራም',
+        contact_address: 'አድራሻ',
+        contact_send_message: 'መልእክት ይላኩልን',
+        contact_info_title: 'ከእኛ ጋር መነጋገር እንወዳለን',
+        contact_info_text: 'ምን እየፈለጉ እንደሆነ ይንገሩን፤ ቡድናችን በቅርቡ ይመልስልዎታል።',
+        contact_success: 'አመሰግናለን! በቅርቡ እናገኝዎታለን።',
+        form_name: 'ስም',
+        form_email: 'ኢሜይል',
+        form_phone: 'ስልክ',
+        form_subject: 'ርዕሰ ጉዳይ',
+        form_message: 'መልእክት',
+        form_submit: 'መልእክት ይላኩ',
+        hero_subtitle: 'ፕሪሚየም የሪል እስቴት',
+        hero_title_html: 'የሕልምዎን <em>ቤት</em> በአዲስ አበባ ያግኙ',
+        hero_description: 'በከተማው ምርጥ አካባቢዎች ልዩ የሆኑ ንብረቶችንና የቅንጦት አፓርታማዎችን ያግኙ።',
+        hero_btn_explore: 'ንብረቶችን ያስሱ',
+        hero_btn_contact: 'እኛን ያግኙ',
+        hero_stat_1: 'ዓመታት ልምድ',
+        hero_stat_2: 'የተረከቡ ቤቶች',
+        hero_stat_3: 'ደስተኛ ደንበኞች',
+        hero_scroll: 'ለማሰስ ይንሸራተቱ',
+        projects_title: 'የእኛ ፕሮጀክቶች',
+        projects_subtitle: 'ቦሌ አትላስ እና ካዛንቺስ',
+        project_view_details: 'ሁሉንም ፕሮጀክቶች ይመልከቱ',
+        properties_title: 'ዋና ንብረቶች',
+        properties_subtitle: 'ፍጹም ቤትዎን ያግኙ',
+        property_view_all: 'ሁሉንም ንብረቶች ይመልከቱ',
+        features_title: 'ለምን እኛን ይመርጣሉ',
+        features_subtitle: 'በሪል እስቴት ውስጥ ልህቀት',
+        feature_1_title: 'ምርጥ አካባቢዎች',
+        feature_1_desc: 'በአዲስ አበባ በጣም ተፈላጊ በሆኑ አካባቢዎች የሚገኙ ንብረቶች።',
+        feature_2_title: 'ጥራት ያለው ግንባታ',
+        feature_2_desc: 'ከፍተኛ ጥራት ያላቸው ቁሳቁሶችና የባለሙያ ዕደ-ጥበብ በእያንዳንዱ ፕሮጀክት።',
+        feature_3_title: 'ግልጽ ዋጋ አሰጣጥ',
+        feature_3_desc: 'ምንም የተደበቀ ወጪ የሌለበት ግልጽና ታማኝ ዋጋ።',
+        feature_4_title: 'የባለሙያ መመሪያ',
+        feature_4_desc: 'በንብረት ጉዞዎ ሙሉ ወቅት ሙያዊ ድጋፍ።',
+        feature_5_title: 'ህጋዊ ደህንነት',
+        feature_5_desc: 'ሁሉም ንብረቶች ሙሉ ህጋዊ ሰነዶች ይዘው ይመጣሉ።',
+        feature_6_title: 'ከሽያጭ በኋላ አገልግሎት',
+        feature_6_desc: 'ከተዛወሩ በኋላም ቀጣይ ድጋፍ።',
+        contact_cta_title: 'የሕልምዎን ቤት ለማግኘት ዝግጁ ኖት?',
+        contact_cta_description: 'ዛሬውኑ ያግኙን፤ ባለሙያዎቻችን ትክክለኛውን ንብረት እንዲያገኙ ይረዱዎታል።',
+        contact_cta_button: 'አሁን ያግኙን',
+        footer_description: 'በአዲስ አበባ ፍጹም ንብረት እንዲያገኙ የሚረዳዎት የታመኑ አጋርዎ።',
+        footer_quick_links: 'ፈጣን አገናኞች',
+        footer_about: 'ስለ',
+        footer_contact: 'አድራሻ',
+        footer_copyright: `© ${YEAR} Melke Properties. ሁሉም መብቶች የተጠበቁ ናቸው።`,
+        breadcrumb_home: 'ቤት',
+        projects_page_title: 'መገለጫችን የሆኑ ፕሮጀክቶች',
+        projects_page_desc: 'በቦሌ አትላስ እና ካዛንቺስ የሚገኙ የመኖሪያ እና የቅልቅል አገልግሎት ፕሮጀክቶቻችንን ይመልከቱ።',
+        properties_page_title: 'መመለስ የሚያስደስት ቤቶች',
+        properties_page_desc: 'በአዲስ አበባ ዙሪያ የተመረጡ አፓርታማዎች፣ ቪላዎችና ፔንትሃውሶች።',
+        filter_all: 'ሁሉም',
+        filter_apartment: 'አፓርታማዎች',
+        filter_villa: 'ቪላዎች',
+        filter_penthouse: 'ፔንትሃውሶች',
+        filter_townhouse: 'ቤቶች',
+        filter_loft: 'ሎፍቶች',
+        gallery_subtitle: 'የምንገነባውን ይመልከቱ',
+        gallery_page_title: 'በቅርብ ጥሎ እይታ',
+        gallery_page_desc: 'ከወጡ ፕሮጀክቶቻችንና ካሉን ንብረቶች የተውጣጡ ፎቶግራፎች።',
+        gallery_filter_all: 'ሁሉም ፎቶዎች',
+        gallery_filter_projects: 'ፕሮጀክቶች',
+        gallery_filter_properties: 'ንብረቶች',
+        gallery_type_project: 'ፕሮጀክት',
+        gallery_type_property: 'ንብረት',
+        gallery_view_details: 'ዝርዝሮችን ይመልከቱ',
+        detail_page_title: 'የንብረት ዝርዝሮች',
+        detail_page_subtitle: 'ይህን ቤት በቅርብ ይመልከቱ',
+        detail_breadcrumb: 'የንብረት ዝርዝሮች',
+        about_subtitle: 'የእርስዎ የታመኑ የሪል እስቴት አጋር',
+        about_title: 'ስለ Melke Properties',
+        about_description_1: 'Melke Properties በአዲስ አበባ የሚገኝ መሪ የሪል እስቴት ኩባንያ ሲሆን፣ ዋና የመኖሪያ ንብረቶችና የቅንጦት አፓርታማዎች ላይ ያተኮረ ነው።',
+        about_description_2: 'ለብዙ ዓመታት ያለን ልምድና የላቀ ጥራት ቁርጠኝነት በመያዝ፣ ደንበኞቻችን በከተማው በጣም ተፈላጊ አካባቢዎች ፍጹም ቤት እንዲያገኙ እንረዳለን።',
+        about_stat_1: 'ዓመታት ልምድ',
+        about_stat_2: 'ደስተኛ ደንበኞች',
+        about_stat_3: 'የተጠናቀቁ ፕሮጀክቶች',
+        about_mission_title: 'ተልእኳችን',
+        about_mission_text: 'ልዩ የሪል እስቴት አገልግሎት በመስጠት ቤተሰቦች የሕልማቸውን ቤት እንዲያገኙ ማገዝ።',
+        about_vision_title: 'ራእዳችን',
+        about_vision_text: 'በኢትዮጵያ በጣም የታመነና ተመራጭ የሪል እስቴት ኩባንያ መሆን።',
+        values_title: 'የእኛ እሴቶች',
+        values_subtitle: 'የምንቆምበት',
+        value_1_title: 'ታማኝነት',
+        value_1_desc: 'ንግዳችንን በታማኝነትና ግልጽነት እናካሂዳለን።',
+        value_2_title: 'የላቀ ጥራት',
+        value_2_desc: 'በሚሰራው ሁሉ የላቀ ጥራት እንጥራለን።',
+        value_3_title: 'ደንበኛ ማዕከል',
+        value_3_desc: 'የደንበኞቻችን እርካታ ቅድሚያ የምንሰጠው ጉዳይ ነው።'
+    }
+};
+
+/* ---------- Header shadow on scroll ---------- */
+function initHeader() {
+    const header = document.getElementById('site-header');
+    if (!header) return;
+
+    const update = () => header.classList.toggle('is-scrolled', window.scrollY > 60);
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+}
+
+/* ---------- Mobile navigation ---------- */
+function initNavigation() {
+    const toggle = document.querySelector('.menu-toggle');
+    if (!toggle) return;
+
+    const close = () => {
+        document.body.classList.remove('nav-open');
+        toggle.setAttribute('aria-expanded', 'false');
+    };
+
+    toggle.addEventListener('click', () => {
+        const open = document.body.classList.toggle('nav-open');
+        toggle.setAttribute('aria-expanded', String(open));
+    });
+
+    document.querySelectorAll('.nav__link').forEach((link) => {
+        link.addEventListener('click', close);
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') close();
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!document.body.classList.contains('nav-open')) return;
+        if (event.target.closest('.nav, .menu-toggle')) return;
+        close();
+    });
+}
+
+/* ---------- Translations ---------- */
+function applyLanguage(lang) {
+    const dictionary = DICT[lang] || DICT.en;
+
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        const value = dictionary[key];
+        if (value === undefined) return;
+
+        if (key.endsWith('_html')) el.innerHTML = value;
+        else el.textContent = value;
+    });
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+
+    try { localStorage.setItem('melke-lang', lang); } catch (_) { /* storage unavailable */ }
+    window.dispatchEvent(new CustomEvent('melke-language-change', { detail: { lang } }));
+    document.body.classList.remove('nav-open');
+    document.querySelector('.menu-toggle')?.setAttribute('aria-expanded', 'false');
+
+    document.dispatchEvent(new CustomEvent('language:changed', { detail: { lang } }));
+}
+
+function initLanguage() {
+    let saved = 'en';
+    try { saved = localStorage.getItem('melke-lang') || 'en'; } catch (_) { /* noop */ }
+
+    applyLanguage(saved in DICT ? saved : 'en');
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+}
+
+/* ---------- Contact details ---------- */
+function initContactDetails() {
+    const phone = document.querySelector('[data-phone]');
+    if (phone) {
+        phone.textContent = CONTACT.phone;
+        phone.setAttribute('href', CONTACT.phoneHref);
+    }
+
+    const email = document.querySelector('[data-email]');
+    if (email) {
+        email.textContent = CONTACT.email;
+        email.setAttribute('href', CONTACT.emailHref);
+    }
+
+    const telegram = document.querySelector('[data-telegram]');
+    if (telegram) telegram.setAttribute('href', CONTACT.telegram);
+}
+
+/* ---------- Reveal on scroll ---------- */
+let revealObserver = null;
+
+function observeReveals(scope = document) {
+    const targets = scope.querySelectorAll('.reveal:not(.is-visible)');
+    if (!targets.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+        targets.forEach((el) => el.classList.add('is-visible'));
+        return;
+    }
+
+    if (!revealObserver) {
+        revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    }
+
+    targets.forEach((el) => revealObserver.observe(el));
+}
+
+function initReveals() {
+    document.querySelectorAll('.section-header, .feature, .contact-cta').forEach((el) => {
+        el.classList.add('reveal');
+    });
+    observeReveals();
+
+    document.addEventListener('content:rendered', () => {
+        document.querySelectorAll('.project-card, .property-card').forEach((el) => {
+            el.classList.add('reveal');
+        });
+        observeReveals();
+    });
+}
+
+/* ---------- Small interactions ---------- */
+function initExtras() {
+    document.getElementById('back-to-top')?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.addEventListener('click', (event) => {
+        const fav = event.target.closest('.property-card__fav');
+        if (!fav) return;
+
+        event.preventDefault();
+        const active = fav.classList.toggle('is-active');
+        fav.textContent = active ? '♥' : '♡';
+        fav.setAttribute('aria-pressed', String(active));
+    });
+
+    // Gracefully hide photos that fail to load so the CSS fallback shows instead
+    document.addEventListener('error', (event) => {
+        if (event.target instanceof HTMLImageElement) {
+            event.target.classList.add('img--failed');
         }
+    }, true);
+}
 
-        const container = document.getElementById('projects-container');
+/* ---------- Boot ---------- */
+function init() {
+    initHeader();
+    initNavigation();
+    initLanguage();
+    initContactDetails();
+    initReveals();
+    initExtras();
+}
 
-        async function loadProjects() {
-            if (!container) return;
-            container.setAttribute('aria-busy', 'true');
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+} else {
+    init();
+}
 
-            try {
-                const { data, error } = await getProjects();
-                if (error) {
-                    container.innerHTML = `<p class="empty-state" role="alert">${t('msg_error')}</p>`;
-                    return;
-                }
-                renderProjectsGrid(data, container);
-            } catch (error) {
-                console.error('Unable to load public projects:', error);
-                container.innerHTML = `<p class="empty-state" role="alert">${t('msg_error')}</p>`;
-            } finally {
-                container.setAttribute('aria-busy', 'false');
-            }
+
+async function loadProjects() {
+    const container = document.getElementById('projects-container');
+    if (!container) return;
+
+    container.setAttribute('aria-busy', 'true');
+
+    try {
+        const { data, error } = await getProjects({ limit: 100 });
+        if (error) {
+            container.innerHTML = '<p class="empty-state" role="alert">Unable to load projects. Please try again.</p>';
+            return;
         }
+        renderProjectsGrid(data, container);
+    } catch (error) {
+        console.error('Unable to load public projects:', error);
+        container.innerHTML = '<p class="empty-state" role="alert">Unable to load projects. Please try again.</p>';
+    } finally {
+        container.setAttribute('aria-busy', 'false');
+    }
+}
 
-        loadProjects();
+function initPage() {
+    loadProjects();
+    window.addEventListener('melke-language-change', loadProjects);
+}
+
+if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', initPage, { once: true });
+} else {
+    initPage();
+}
+
     </script>
+    <script type="module" src="js/public-settings.js"></script>
 </body>
 </html>

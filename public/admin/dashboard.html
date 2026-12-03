@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="am">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2627,25 +2627,37 @@ body.admin-body {
                     <li class="sidebar__menu-item">
                         <a href="dashboard.html" class="sidebar__menu-link active">
                             <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
-                            <span>Dashboard</span>
+                            <span class="sidebar__menu-label">ዳሽቦርድ<small>Dashboard</small></span>
                         </a>
                     </li>
                     <li class="sidebar__menu-item">
                         <a href="projects.html" class="sidebar__menu-link">
                             <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
-                            <span>Projects</span>
+                            <span class="sidebar__menu-label">ፕሮጀክቶች<small>Projects</small></span>
                         </a>
                     </li>
                     <li class="sidebar__menu-item">
                         <a href="properties.html" class="sidebar__menu-link">
                             <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-                            <span>Properties</span>
+                            <span class="sidebar__menu-label">ቤቶች<small>Properties</small></span>
+                        </a>
+                    </li>
+                    <li class="sidebar__menu-item">
+                        <a href="gallery.html" class="sidebar__menu-link">
+                            <svg viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/></svg>
+                            <span class="sidebar__menu-label">ጋለሪ<small>Gallery</small></span>
+                        </a>
+                    </li>
+                    <li class="sidebar__menu-item">
+                        <a href="messages.html" class="sidebar__menu-link">
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            <span class="sidebar__menu-label">መልዕክቶች<small>Messages</small></span>
                         </a>
                     </li>
                     <li class="sidebar__menu-item">
                         <a href="settings.html" class="sidebar__menu-link">
                             <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
-                            <span>Settings</span>
+                            <span class="sidebar__menu-label">ቅንብሮች<small>Settings</small></span>
                         </a>
                     </li>
                 </ul>
@@ -2670,7 +2682,7 @@ body.admin-body {
         <!-- Main Content -->
         <main class="main">
             <header class="main__header">
-                <h1 class="main__title">Dashboard</h1>
+                <h1 class="main__title">ዳሽቦርድ<small>Dashboard</small></h1>
             </header>
 
             <div class="main__content">
@@ -2682,7 +2694,7 @@ body.admin-body {
                         </div>
                         <div class="stat-card__content">
                             <div class="stat-card__value" id="total-projects">0</div>
-                            <div class="stat-card__label">Total Projects</div>
+                            <div class="stat-card__label">ጠቅላላ ፕሮጀክቶች <small>Total Projects</small></div>
                         </div>
                     </div>
 
@@ -2692,7 +2704,7 @@ body.admin-body {
                         </div>
                         <div class="stat-card__content">
                             <div class="stat-card__value" id="total-properties">0</div>
-                            <div class="stat-card__label">Total Properties</div>
+                            <div class="stat-card__label">ጠቅላላ ቤቶች <small>Total Properties</small></div>
                         </div>
                     </div>
 
@@ -2702,7 +2714,7 @@ body.admin-body {
                         </div>
                         <div class="stat-card__content">
                             <div class="stat-card__value" id="available-properties">0</div>
-                            <div class="stat-card__label">Available</div>
+                            <div class="stat-card__label">ያሉ <small>Available</small></div>
                         </div>
                     </div>
 
@@ -2712,7 +2724,7 @@ body.admin-body {
                         </div>
                         <div class="stat-card__content">
                             <div class="stat-card__value" id="sold-properties">0</div>
-                            <div class="stat-card__label">Sold</div>
+                            <div class="stat-card__label">የተሸጡ <small>Sold</small></div>
                         </div>
                     </div>
                 </div>
@@ -2720,13 +2732,13 @@ body.admin-body {
                 <!-- Quick Actions -->
                 <div class="card">
                     <div class="card__header">
-                        <h2 class="card__title">Quick Actions</h2>
+                        <h2 class="card__title">ፈጣን እርምጃዎች <small>Quick Actions</small></h2>
                     </div>
                     <div class="card__body">
                         <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                            <a href="projects.html" class="btn btn--primary">Add New Project</a>
-                            <a href="properties.html" class="btn btn--secondary">Add New Property</a>
-                            <a href="../index.html" class="btn btn--outline" target="_blank">View Website</a>
+                            <a href="projects.html" class="btn btn--primary">ፕሮጀክት ጨምር / Add Project</a>
+                            <a href="properties.html" class="btn btn--secondary">ቤት ጨምር / Add Property</a>
+                            <a href="../index.html" class="btn btn--outline" target="_blank">ድረ-ገጹን ይመልከቱ / View Website</a>
                         </div>
                     </div>
                 </div>

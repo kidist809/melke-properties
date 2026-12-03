@@ -2376,11 +2376,15 @@ async function getPropertyById(id) {
             .eq('id', id).eq('published', true).maybeSingle();
         if (error) throw error;
         if (!data) return { data: null, error: null };
-        const location = data.project?.location || data.project?.name || 'Addis Ababa';
+        const location = data.location || data.project?.location || data.project?.name || 'Addis Ababa';
         const property = {
             ...data,
             location,
-            type: data.project?.name || 'Property',
+            type: data.property_type === 'villa'
+                ? 'Villa'
+                : data.property_type === 'apartment'
+                    ? 'Apartment'
+                    : data.project?.name || 'Property',
             beds: data.bedrooms ?? '—',
             baths: data.bathrooms ?? '—',
             area: data.size_sqm != null ? `${data.size_sqm} m²` : '',
@@ -2685,6 +2689,9 @@ function applyLanguage(lang) {
     });
 
     try { localStorage.setItem('melke-lang', lang); } catch (_) { /* storage unavailable */ }
+    window.dispatchEvent(new CustomEvent('melke-language-change', { detail: { lang } }));
+    document.body.classList.remove('nav-open');
+    document.querySelector('.menu-toggle')?.setAttribute('aria-expanded', 'false');
 
     document.dispatchEvent(new CustomEvent('language:changed', { detail: { lang } }));
 }
@@ -2869,6 +2876,12 @@ if (document.readyState === 'loading') {
                         <p class="detail-subline">${esc(projectName)} · ${esc(p.availability)}</p>
                         <p class="detail-description">${esc(p.description || 'Property information will be added when confirmed.')}</p>
                         <dl class="detail-list">
+                            <dt>${esc(t('Location', 'ቦታ'))}</dt>
+                            <dd>${esc(p.location || toConfirm())}</dd>
+                            <dt>${esc(t('Bedrooms', 'መኝታ ክፍሎች'))}</dt>
+                            <dd>${esc(p.bedrooms ?? toConfirm())}</dd>
+                            <dt>${esc(t('Bathrooms', 'መታጠቢያ ክፍሎች'))}</dt>
+                            <dd>${esc(p.bathrooms ?? toConfirm())}</dd>
                             <dt>${esc(t('Floor', 'ፎቅ'))}</dt>
                             <dd>${esc(p.floor_number ?? toConfirm())}</dd>
                             <dt>${esc(t('Size', 'መጠን'))}</dt>
@@ -2896,5 +2909,6 @@ if (document.readyState === 'loading') {
         }
     
     </script>
+    <script type="module" src="js/public-settings.js"></script>
 </body>
 </html>

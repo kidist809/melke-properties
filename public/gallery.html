@@ -1412,6 +1412,7 @@ ul { list-style: none; margin: 0; padding: 0; }
     font-size: 1.35rem;
 }
 .lightbox__link { margin-top: 18px; }
+.lightbox__link[hidden] { display: none; }
 
 /* =============================================================
    Melke Properties — Responsive Adjustments
@@ -1710,11 +1711,13 @@ ul { list-style: none; margin: 0; padding: 0; }
                 <button class="filter-btn active" type="button" data-filter="all" data-i18n="gallery_filter_all">All Photos</button>
                 <button class="filter-btn" type="button" data-filter="project" data-i18n="gallery_filter_projects">Projects</button>
                 <button class="filter-btn" type="button" data-filter="property" data-i18n="gallery_filter_properties">Properties</button>
+                <button class="filter-btn" type="button" data-filter="gallery" data-i18n="gallery_filter_custom">Gallery Photos</button>
             </div>
 
             <div id="gallery" class="gallery-grid" aria-live="polite">
                 <div class="loading" aria-label="Loading photos"></div>
             </div>
+            <p class="empty-state" id="gallery-load-warning" data-i18n="gallery_load_warning" role="status" hidden></p>
         </div>
     </section>
 
@@ -1830,6 +1833,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 
     <!-- Scripts -->
     <script type="module">
+import { supabase } from './js/supabase.js';
+
 /* =============================================================
    Properties data & rendering
    -------------------------------------------------------------
@@ -2233,8 +2238,11 @@ const DICT = {
         gallery_filter_all: 'All Photos',
         gallery_filter_projects: 'Projects',
         gallery_filter_properties: 'Properties',
+        gallery_filter_custom: 'Gallery Photos',
         gallery_type_project: 'Project',
         gallery_type_property: 'Property',
+        gallery_type_gallery: 'Gallery',
+        gallery_load_warning: 'Some gallery photos could not be loaded.',
         gallery_view_details: 'View details',
         about_subtitle: 'Your Trusted Real Estate Partner',
         about_title: 'About Melke Properties',
@@ -2317,8 +2325,11 @@ const DICT = {
         gallery_filter_all: 'ሁሉም ፎቶዎች',
         gallery_filter_projects: 'ፕሮጀክቶች',
         gallery_filter_properties: 'ንብረቶች',
+        gallery_filter_custom: 'የጋለሪ ፎቶዎች',
         gallery_type_project: 'ፕሮጀክት',
         gallery_type_property: 'ንብረት',
+        gallery_type_gallery: 'ጋለሪ',
+        gallery_load_warning: 'አንዳንድ የጋለሪ ፎቶዎችን መጫን አልተቻለም።',
         gallery_view_details: 'ዝርዝሮችን ይመልከቱ',
         about_subtitle: 'የእርስዎ የታመኑ የሪል እስቴት አጋር',
         about_title: 'ስለ Melke Properties',
@@ -2401,6 +2412,9 @@ function applyLanguage(lang) {
     });
 
     try { localStorage.setItem('melke-lang', lang); } catch (_) { /* storage unavailable */ }
+    window.dispatchEvent(new CustomEvent('melke-language-change', { detail: { lang } }));
+    document.body.classList.remove('nav-open');
+    document.querySelector('.menu-toggle')?.setAttribute('aria-expanded', 'false');
 }
 
 function initLanguage() {
@@ -2516,10 +2530,62 @@ const esc = (value = '') => String(value ?? '').replace(/[&<>"']/g, (char) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[char]);
 
+let galleryItems = [];
+let lightboxBound = false;
+
+function renderGalleryItems() {
+    const root = document.getElementById('gallery');
+    const language = document.documentElement.lang;
+    const activeFilter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+    root.innerHTML = galleryItems.map((item) => {
+        const title = language === 'am' ? (item.title_am || item.title) : item.title;
+        const alt = language === 'am' ? (item.alt_text_am || item.alt_text || title) : (item.alt_text || title);
+        const link = item.link || '';
+        const typeLabel = DICT[language]?.[`gallery_type_${item.type}`] || item.type;
+        return `
+            <figure class="gallery-item" data-type="${esc(item.type)}">
+                <button class="gallery-item__trigger" type="button"
+                        data-full="${esc(item.image)}"
+                        data-title="${esc(title)}"
+                        data-link="${esc(link)}"
+                        aria-label="${esc(title)}">
+                    <img src="${esc(item.image)}" alt="${esc(alt)}" loading="lazy">
+                    <span class="gallery-item__overlay">
+                        <span class="gallery-item__type">${esc(typeLabel)}</span>
+                        <strong>${esc(title)}</strong>
+                    </span>
+                </button>
+                <figcaption>${esc(title)}</figcaption>
+            </figure>
+        `;
+    }).join('');
+    root.querySelectorAll('.gallery-item').forEach((item) => {
+        item.hidden = activeFilter !== 'all' && item.dataset.type !== activeFilter;
+    });
+    document.dispatchEvent(new CustomEvent('content:rendered'));
+}
+
 async function loadGallery() {
     const root = document.getElementById('gallery');
-    const [propertyResult, projectResult] = await Promise.all([getProperties(), getProjects()]);
-    const items = [
+    const warning = document.getElementById('gallery-load-warning');
+    const [propertyResult, projectResult, galleryResult] = await Promise.all([
+        getProperties(),
+        getProjects(),
+        supabase.from('gallery_items')
+            .select('id, title, title_am, image_url, alt_text, alt_text_am, sort_order, created_at')
+            .eq('is_published', true)
+            .order('sort_order', { ascending: true })
+            .order('created_at', { ascending: false })
+    ]);
+    if (galleryResult.error) {
+        console.error('Could not load additional gallery photos:', galleryResult.error);
+        warning.textContent = DICT[document.documentElement.lang]?.gallery_load_warning || DICT.en.gallery_load_warning;
+        warning.hidden = false;
+    } else {
+        warning.hidden = true;
+    }
+
+    galleryItems = [
         ...(projectResult.data || []).map((item) => ({
             type: 'project', title: item.title, image: item.image,
             link: item.link || 'projects.html'
@@ -2527,33 +2593,25 @@ async function loadGallery() {
         ...(propertyResult.data || []).map((item) => ({
             type: 'property', title: item.title, image: item.image,
             link: item.link || 'properties.html'
+        })),
+        ...(galleryResult.data || []).map((item) => ({
+            ...item,
+            type: 'gallery',
+            image: item.image_url,
+            link: ''
         }))
     ];
-    if (!items.length) {
+    if (!galleryItems.length) {
         root.innerHTML = '<p class="empty-state">No published photographs are available yet.</p>';
         return;
     }
-    root.innerHTML = items.map((item) => `
-        <figure class="gallery-item" data-type="${esc(item.type)}">
-            <button class="gallery-item__trigger" type="button"
-                    data-full="${esc(item.image)}"
-                    data-title="${esc(item.title)}"
-                    data-link="${esc(item.link)}"
-                    aria-label="View ${esc(item.title)} photo">
-                <img src="${esc(item.image)}" alt="${esc(item.title)} photograph" loading="lazy">
-                <span class="gallery-item__overlay">
-                    <span class="gallery-item__type" data-i18n="gallery_type_${esc(item.type)}">${esc(item.type)}</span>
-                    <strong>${esc(item.title)}</strong>
-                </span>
-            </button>
-            <figcaption>${esc(item.title)}</figcaption>
-        </figure>
-    `).join('');
+    renderGalleryItems();
     initLightbox();
-    document.dispatchEvent(new CustomEvent('content:rendered'));
 }
 
 function initLightbox() {
+    if (lightboxBound) return;
+    lightboxBound = true;
     const lightbox = document.getElementById('gallery-lightbox');
     const image = lightbox.querySelector('.lightbox__image');
     const caption = lightbox.querySelector('.lightbox__caption');
@@ -2569,6 +2627,7 @@ function initLightbox() {
         image.alt = trigger.dataset.title;
         caption.textContent = trigger.dataset.title;
         link.href = trigger.dataset.link;
+        link.hidden = !trigger.dataset.link;
         lightbox.hidden = false;
         document.body.style.overflow = 'hidden';
     });
@@ -2595,6 +2654,7 @@ function initFilters() {
 
 function initPage() {
     initFilters();
+    window.addEventListener('melke-language-change', renderGalleryItems);
     loadGallery();
 }
 
@@ -2605,5 +2665,6 @@ if (document.readyState === 'loading') {
 }
 
     </script>
+    <script type="module" src="js/public-settings.js"></script>
 </body>
 </html>

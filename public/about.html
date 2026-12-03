@@ -1959,6 +1959,9 @@ function applyLanguage(lang) {
     });
 
     try { localStorage.setItem('melke-lang', lang); } catch (_) { /* storage unavailable */ }
+    window.dispatchEvent(new CustomEvent('melke-language-change', { detail: { lang } }));
+    document.body.classList.remove('nav-open');
+    document.querySelector('.menu-toggle')?.setAttribute('aria-expanded', 'false');
 }
 
 function initLanguage() {
@@ -2070,5 +2073,6 @@ if (document.readyState === 'loading') {
 }
 
     </script>
+    <script type="module" src="js/public-settings.js"></script>
 </body>
 </html>

@@ -2289,27 +2289,27 @@ ul { list-style: none; margin: 0; padding: 0; }
                     <form id="contact-form">
                         <div class="form-group">
                             <label for="name" data-i18n="form_name">Name</label>
-                            <input type="text" id="name" name="name" autocomplete="name" required>
+                            <input type="text" id="name" name="name" autocomplete="name" maxlength="120" required>
                         </div>
 
                         <div class="form-group">
                             <label for="email" data-i18n="form_email">Email</label>
-                            <input type="email" id="email" name="email" autocomplete="email" required>
+                            <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required>
                         </div>
 
                         <div class="form-group">
                             <label for="phone" data-i18n="form_phone">Phone</label>
-                            <input type="tel" id="phone" name="phone" autocomplete="tel">
+                            <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="40">
                         </div>
 
                         <div class="form-group">
                             <label for="subject" data-i18n="form_subject">Subject</label>
-                            <input type="text" id="subject" name="subject" required>
+                            <input type="text" id="subject" name="subject" maxlength="200" required>
                         </div>
 
                         <div class="form-group">
                             <label for="message" data-i18n="form_message">Message</label>
-                            <textarea id="message" name="message" rows="6" required></textarea>
+                            <textarea id="message" name="message" rows="6" maxlength="5000" required></textarea>
                         </div>
 
                         <button type="submit" class="btn btn--primary btn--large" data-i18n="form_submit">Send Message</button>
@@ -2419,6 +2419,8 @@ ul { list-style: none; margin: 0; padding: 0; }
     </footer>
 
     <script type="module">
+import { supabase } from './js/supabase.js';
+
 /* =============================================================
    Melke Properties — Interactions & translations
    ============================================================= */
@@ -2701,6 +2703,9 @@ function applyLanguage(lang) {
     });
 
     try { localStorage.setItem('melke-lang', lang); } catch (_) { /* storage unavailable */ }
+    window.dispatchEvent(new CustomEvent('melke-language-change', { detail: { lang } }));
+    document.body.classList.remove('nav-open');
+    document.querySelector('.menu-toggle')?.setAttribute('aria-expanded', 'false');
 
     document.dispatchEvent(new CustomEvent('language:changed', { detail: { lang } }));
 }
@@ -2830,16 +2835,47 @@ if (document.readyState === 'loading') {
         }
 
         const form = document.getElementById('contact-form');
-        form?.addEventListener('submit', (e) => {
+        form?.addEventListener('submit', async (e) => {
             e.preventDefault();
             const lang = document.documentElement.lang === 'am' ? 'am' : 'en';
             const message = lang === 'am'
                 ? 'አመሰግናለን! በቅርቡ እናገኝዎታለን።'
                 : 'Thank you! We will contact you soon.';
-            showNotification(message);
-            form.reset();
+            const formData = new FormData(form);
+            const submission = {
+                name: String(formData.get('name') || '').trim(),
+                email: String(formData.get('email') || '').trim(),
+                phone: String(formData.get('phone') || '').trim() || null,
+                subject: String(formData.get('subject') || '').trim(),
+                message: String(formData.get('message') || '').trim()
+            };
+            const submitButton = form.querySelector('button[type="submit"]');
+
+            if (!submission.name || !submission.email || !submission.subject || !submission.message) {
+                showNotification(lang === 'am'
+                    ? 'እባክዎ አስፈላጊ መስኮችን ይሙሉ።'
+                    : 'Please complete all required fields.');
+                return;
+            }
+
+            if (submitButton) submitButton.disabled = true;
+            try {
+                const { error } = await supabase.from('contact_messages').insert(submission);
+                if (error) throw error;
+
+                showNotification(message);
+                form.reset();
+            } catch (error) {
+                console.error('Contact form submission failed:', error);
+                showNotification(lang === 'am'
+                    ? 'መልእክትዎን ማስቀመጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።'
+                    : 'Your message could not be saved. Please try again.');
+            } finally {
+                if (submitButton) submitButton.disabled = false;
+            }
         });
     
     </script>
+    <script type="module" src="js/public-settings.js"></script>
 </body>
 </html>

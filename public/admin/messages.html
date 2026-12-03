@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#17202e">
+    <title>Contact Messages - Melke Properties Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #17202e;
+            --gold: #c8a45c;
+            --cream: #f8f6f1;
+            --white: #fff;
+            --muted: #6c7686;
+            --border: #e8e3d8;
+            font-family: 'Noto Sans', system-ui, sans-serif;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; color: var(--ink); background: var(--cream); }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; cursor: pointer; }
+        .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
+        .sidebar {
+            position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; padding: 28px 20px;
+            color: rgba(255,255,255,.8); background: #17202e;
+        }
+        .brand { margin: 0 0 30px; color: var(--white); font: 700 1.25rem 'Playfair Display', Georgia, serif; }
+        .brand span { color: var(--gold); }
+        .nav { display: grid; gap: 8px; }
+        .nav a { display: block; padding: 12px 14px; border-radius: 8px; font-size: .9rem; }
+        .nav a:hover, .nav a[aria-current="page"] { color: var(--white); background: rgba(200,164,92,.18); }
+        .nav small { display: block; margin-top: 2px; font-size: .68rem; opacity: .7; }
+        .sidebar-user { display: flex; align-items: center; gap: 10px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); }
+        .sidebar-avatar { display: grid; place-items: center; flex: 0 0 38px; height: 38px; color: var(--ink); background: var(--gold); border-radius: 50%; font-size: .72rem; font-weight: 800; }
+        .sidebar-user-info { flex: 1; min-width: 0; }
+        .sidebar-user-name { overflow: hidden; color: var(--white); font-size: .82rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+        .sidebar-user-role { color: rgba(255,255,255,.5); font-size: .68rem; }
+        .logout { padding: 7px 9px; color: var(--white); background: transparent; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; }
+        main { min-width: 0; padding: 36px; }
+        .page-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+        h1 { margin: 0; font: 700 clamp(1.7rem, 3vw, 2.2rem) 'Playfair Display', Georgia, serif; }
+        h1 small { display: block; margin-top: 3px; color: var(--muted); font: 600 .68rem 'Noto Sans', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+        .subtitle { margin: 6px 0 0; color: var(--muted); font-size: .9rem; }
+        .refresh {
+            padding: 10px 16px; border: 1px solid var(--border); border-radius: 8px;
+            color: var(--ink); background: var(--white); font-weight: 600;
+        }
+        .refresh:disabled { opacity: .6; cursor: wait; }
+        .panel { overflow: hidden; background: var(--white); border: 1px solid var(--border); border-radius: 14px; }
+        .status { margin: 0; padding: 16px 20px; color: var(--muted); font-size: .9rem; }
+        .status--error { color: #a1262e; background: #fff5f5; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; min-width: 900px; border-collapse: collapse; }
+        th, td { padding: 15px 18px; border-top: 1px solid var(--border); text-align: left; vertical-align: top; }
+        th { color: var(--muted); background: #faf9f6; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; }
+        td { font-size: .86rem; }
+        td a { color: #8d6a25; }
+        td a:hover { text-decoration: underline; }
+        .sender { min-width: 150px; font-weight: 700; }
+        .sender small { display: block; margin-top: 4px; color: var(--muted); font-weight: 400; }
+        .message-cell { min-width: 280px; max-width: 520px; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .date-cell { min-width: 150px; color: var(--muted); white-space: nowrap; }
+        [hidden] { display: none !important; }
+        @media (max-width: 760px) {
+            .layout { display: block; }
+            .sidebar { position: static; width: 100%; height: auto; padding: 16px 20px; }
+            .brand { margin-bottom: 12px; }
+            .nav { display: flex; overflow-x: auto; }
+            .nav a { white-space: nowrap; }
+            .sidebar-user { margin-top: 8px; padding-top: 10px; }
+            main { padding: 24px 16px; }
+            .page-header { align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <p class="brand"><span>Melke</span> Properties</p>
+            <nav class="nav" aria-label="Admin navigation">
+                <a href="dashboard.html">ዳሽቦርድ<small>Dashboard</small></a>
+                <a href="projects.html">ፕሮጀክቶች<small>Projects</small></a>
+                <a href="properties.html">ቤቶች<small>Properties</small></a>
+                <a href="gallery.html">ጋለሪ<small>Gallery</small></a>
+                <a href="messages.html" aria-current="page">መልዕክቶች<small>Messages</small></a>
+                <a href="settings.html">ቅንብሮች<small>Settings</small></a>
+            </nav>
+            <div class="sidebar-user">
+                <span class="sidebar-avatar" id="sidebar-avatar">—</span>
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-name" id="sidebar-name">በመጫን ላይ…</div>
+                    <div class="sidebar-user-role" id="sidebar-role"></div>
+                </div>
+                <button class="logout" id="logout" type="button">ውጣ</button>
+            </div>
+        </aside>
+        <main>
+            <header class="page-header">
+                <div>
+                    <h1>የደንበኛ መልዕክቶች<small>Contact Messages</small></h1>
+                    <p class="subtitle">የቅርብ ጊዜ ጥያቄዎችና የላኪ መረጃ / Recent inquiries and sender details</p>
+                </div>
+                <button class="refresh" id="refresh-messages" type="button">አድስ / Refresh</button>
+            </header>
+            <section class="panel" aria-label="Contact message inbox">
+                <p class="status" id="messages-status" role="status" aria-live="polite">Loading messages…</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">ተቀብሏል / Received</th>
+                                <th scope="col">ላኪ / Sender</th>
+                                <th scope="col">ርዕስ / Subject</th>
+                                <th scope="col">መልዕክት / Message</th>
+                            </tr>
+                        </thead>
+                        <tbody id="messages-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script type="module">
+        import { supabase } from '../js/supabase.js';
+        import { getCurrentUser, getUserProfile, signOut } from '../js/auth.js';
+
+        const status = document.getElementById('messages-status');
+        const tbody = document.getElementById('messages-table-body');
+        const refreshButton = document.getElementById('refresh-messages');
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[character]);
+        }
+
+        function showStatus(message, isError = false) {
+            status.textContent = message;
+            status.classList.toggle('status--error', isError);
+            status.hidden = false;
+        }
+
+        function formatDate(value) {
+            const date = new Date(value);
+            return Number.isNaN(date.getTime())
+                ? '—'
+                : new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+        }
+
+        function renderMessages(messages) {
+            tbody.innerHTML = messages.map((message) => {
+                const email = escapeHtml(message.email);
+                const phone = message.phone
+                    ? `<a href="tel:${escapeHtml(message.phone)}">${escapeHtml(message.phone)}</a>`
+                    : 'ስልክ አልተሰጠም / No phone provided';
+
+                return `
+                    <tr>
+                        <td class="date-cell">${escapeHtml(formatDate(message.created_at))}</td>
+                        <td class="sender">
+                            ${escapeHtml(message.name)}
+                            <small><a href="mailto:${email}">${email}</a><br>${phone}</small>
+                        </td>
+                        <td>${escapeHtml(message.subject)}</td>
+                        <td class="message-cell">${escapeHtml(message.message)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function loadMessages() {
+            refreshButton.disabled = true;
+            showStatus('መልዕክቶችን በመጫን ላይ… / Loading messages…');
+            tbody.innerHTML = '';
+
+            try {
+                const { data, error } = await supabase
+                    .from('contact_messages')
+                    .select('id, name, email, phone, subject, message, created_at')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                const messages = data || [];
+                renderMessages(messages);
+                if (messages.length) {
+                    status.hidden = true;
+                } else {
+                    showStatus('ገና መልዕክት አልተቀበልንም። / No contact messages yet.');
+                }
+            } catch (error) {
+                console.error('Could not load contact messages:', error);
+                showStatus(`መልዕክቶችን መጫን አልተቻለም / Could not load messages: ${error.message || 'Unknown error'}`, true);
+            } finally {
+                refreshButton.disabled = false;
+            }
+        }
+
+        async function init() {
+            const { user } = await getCurrentUser();
+            if (!user) {
+                window.location.replace('login.html');
+                return;
+            }
+
+            const { profile, error } = await getUserProfile(user.id);
+            const name = profile?.full_name || user.user_metadata?.full_name || user.email || 'ተጠቃሚ';
+            document.getElementById('sidebar-name').textContent = name;
+            document.getElementById('sidebar-avatar').textContent = name.split(/\s+/).slice(0, 2).map((part) => part[0] || '').join('').toUpperCase();
+            document.getElementById('sidebar-role').textContent = profile?.role || '';
+            if (error) console.error('Could not load dashboard profile:', error);
+            document.getElementById('logout').addEventListener('click', async () => {
+                const { error: signOutError } = await signOut();
+                if (signOutError) {
+                    showStatus(`መውጣት አልተቻለም: ${signOutError.message}`, true);
+                    return;
+                }
+                window.location.replace('login.html');
+            });
+
+            await loadMessages();
+        }
+
+        refreshButton.addEventListener('click', loadMessages);
+        init().catch((error) => {
+            console.error('Contact messages page failed to initialize:', error);
+            showStatus(`የመልዕክት ገጹን ማስነሳት አልተቻለም / Could not initialize messages: ${error.message || 'Unknown error'}`, true);
+            refreshButton.hidden = true;
+        });
+    </script>
+</body>
+</html>

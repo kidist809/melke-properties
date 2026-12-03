@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#17202e">
+    <title>ጋለሪ - Melke Properties Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #17202e; --gold: #c8a45c; --gold-dark: #a8853e;
+            --cream: #f8f6f1; --white: #fff; --muted: #6c7686;
+            --border: #e8e3d8; --danger: #b4232d;
+            font-family: 'Noto Sans', 'Noto Sans Ethiopic', system-ui, sans-serif;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; color: var(--ink); background: var(--cream); }
+        a { color: inherit; text-decoration: none; }
+        button, input { font: inherit; }
+        button { cursor: pointer; }
+        .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+        .sidebar {
+            position: sticky; top: 0; display: flex; flex-direction: column;
+            height: 100vh; padding: 24px 18px; color: rgba(255,255,255,.75);
+            background: linear-gradient(180deg, #111925, #1b2737 58%, #101722);
+        }
+        .brand { margin: 4px 10px 24px; padding-bottom: 20px; color: var(--white); border-bottom: 1px solid rgba(255,255,255,.1); font: 700 1.18rem 'Playfair Display', Georgia, serif; }
+        .brand span { color: var(--gold); }
+        .nav { flex: 1; }
+        .nav ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+        .nav a { display: flex; padding: 11px 13px; border-radius: 9px; color: rgba(255,255,255,.68); font-size: .88rem; }
+        .nav a:hover, .nav a.active { color: var(--white); background: rgba(200,164,92,.16); }
+        .nav small { display: block; margin-top: 2px; font-size: .65rem; opacity: .65; }
+        .nav-label { line-height: 1.3; }
+        .user { display: flex; align-items: center; gap: 10px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.1); }
+        .avatar { display: grid; place-items: center; flex: 0 0 38px; height: 38px; border-radius: 50%; color: var(--ink); background: var(--gold); font-weight: 800; }
+        .user-info { flex: 1; min-width: 0; }
+        .user-name { overflow: hidden; color: var(--white); font-size: .82rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+        .user-role { color: rgba(255,255,255,.5); font-size: .68rem; }
+        .logout { padding: 7px 9px; color: var(--white); background: transparent; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; }
+        main { min-width: 0; }
+        .header { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 25px 34px; background: var(--white); border-bottom: 1px solid var(--border); }
+        h1 { margin: 0; font: 700 clamp(1.45rem, 3vw, 2rem) 'Playfair Display', Georgia, serif; }
+        h1 small { display: block; margin-top: 3px; color: var(--muted); font: 600 .68rem 'Noto Sans', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+        .content { padding: 28px 34px; }
+        .toolbar { display: flex; gap: 12px; margin-bottom: 20px; }
+        .toolbar input { flex: 1; min-width: 0; }
+        input[type="search"], input[type="text"], input[type="number"], input[type="file"] {
+            width: 100%; min-height: 44px; padding: 10px 12px; color: var(--ink);
+            background: var(--white); border: 1px solid var(--border); border-radius: 8px;
+        }
+        .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 16px; border: 1px solid transparent; border-radius: 8px; font-weight: 700; }
+        .btn-primary { color: var(--ink); background: var(--gold); }
+        .btn-primary:hover { background: #d7b66e; }
+        .btn-secondary { color: var(--ink); background: var(--white); border-color: var(--border); }
+        .btn-danger { color: var(--danger); background: var(--white); border-color: #e7b4b4; }
+        .btn:disabled { opacity: .55; cursor: wait; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+        .card { overflow: hidden; background: var(--white); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 4px 18px rgba(23,32,46,.05); }
+        .card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #eee; }
+        .card-body { padding: 14px; }
+        .card-title { margin: 0 0 4px; font-weight: 700; overflow-wrap: anywhere; }
+        .card-sub { margin: 0 0 12px; color: var(--muted); font-size: .8rem; }
+        .badge { display: inline-block; margin-bottom: 12px; padding: 4px 9px; border-radius: 999px; color: #2f8a5b; background: rgba(47,138,91,.12); font-size: .7rem; font-weight: 700; }
+        .badge--draft { color: #8a5a00; background: rgba(200,164,92,.22); }
+        .card-actions { display: flex; gap: 8px; }
+        .card-actions .btn { flex: 1; min-height: 38px; padding-inline: 8px; font-size: .78rem; }
+        .empty, .status { padding: 22px; color: var(--muted); text-align: center; }
+        .status--error { color: var(--danger); }
+        .modal { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px; background: rgba(8,12,18,.68); }
+        .modal[hidden] { display: none; }
+        .modal-panel { width: min(100%, 560px); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow: auto; background: var(--white); border-radius: 14px; box-shadow: 0 24px 70px rgba(0,0,0,.24); }
+        .modal-head, .modal-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--border); }
+        .modal-head h2 { margin: 0; font-size: 1.15rem; }
+        .modal-foot { justify-content: flex-end; border-top: 1px solid var(--border); border-bottom: 0; }
+        .modal-body { display: grid; gap: 15px; padding: 22px; }
+        .field { display: grid; gap: 6px; }
+        .field label { font-size: .82rem; font-weight: 700; }
+        .field small { color: var(--muted); font-size: .72rem; }
+        .checkbox { display: flex; align-items: center; gap: 9px; font-size: .86rem; font-weight: 600; }
+        .checkbox input { width: 18px; height: 18px; }
+        .preview { width: 100%; max-height: 260px; object-fit: cover; border-radius: 8px; }
+        .toast { position: fixed; right: 18px; bottom: 18px; z-index: 30; max-width: min(380px, calc(100vw - 36px)); padding: 13px 16px; color: var(--white); background: var(--ink); border-left: 4px solid var(--gold); border-radius: 8px; }
+        .toast--error { border-color: var(--danger); }
+        .toast[hidden] { display: none; }
+        @media (max-width: 820px) {
+            .layout { display: block; }
+            .sidebar { position: static; width: 100%; height: auto; padding: 14px 16px; }
+            .brand { margin: 0 4px 10px; padding-bottom: 10px; }
+            .nav ul { display: flex; overflow-x: auto; gap: 4px; padding-bottom: 4px; scrollbar-width: thin; }
+            .nav a { padding: 8px 10px; white-space: nowrap; }
+            .nav small { display: none; }
+            .user { margin-top: 8px; padding-top: 10px; }
+            .header { padding: 18px 20px; }
+            .content { padding: 20px; }
+        }
+        @media (max-width: 520px) {
+            .header { align-items: flex-start; flex-direction: column; }
+            .header > .btn { width: 100%; }
+            .content { padding: 16px; }
+            .toolbar { flex-direction: column; }
+            .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .card-body { padding: 10px; }
+            .card-actions { flex-direction: column; }
+            .card-actions .btn { width: 100%; }
+        }
+        @media (max-width: 360px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+            .nav a { font-size: .8rem; }
+        }
+        [hidden] { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <p class="brand"><span>Melke</span> Properties</p>
+            <nav class="nav" aria-label="የአስተዳደር ምናሌ">
+                <ul>
+                    <li><a href="dashboard.html"><span class="nav-label">ዳሽቦርድ<small>Dashboard</small></span></a></li>
+                    <li><a href="projects.html"><span class="nav-label">ፕሮጀክቶች<small>Projects</small></span></a></li>
+                    <li><a href="properties.html"><span class="nav-label">ቤቶች<small>Properties</small></span></a></li>
+                    <li><a href="gallery.html" class="active" aria-current="page"><span class="nav-label">ጋለሪ<small>Gallery</small></span></a></li>
+                    <li><a href="messages.html"><span class="nav-label">መልዕክቶች<small>Messages</small></span></a></li>
+                    <li><a href="settings.html"><span class="nav-label">ቅንብሮች<small>Settings</small></span></a></li>
+                </ul>
+            </nav>
+            <div class="user">
+                <span class="avatar" id="user-avatar">—</span>
+                <div class="user-info"><div class="user-name" id="user-name">በመጫን ላይ…</div><div class="user-role" id="user-role"></div></div>
+                <button class="logout" id="logout" type="button">ውጣ</button>
+            </div>
+        </aside>
+        <main>
+            <header class="header">
+                <h1>ጋለሪ<small>Gallery</small></h1>
+                <button class="btn btn-primary" id="add-item" type="button">+ ፎቶ ጨምር</button>
+            </header>
+            <section class="content" aria-label="የጋለሪ ምስሎች">
+                <div class="toolbar">
+                    <input type="search" id="search" placeholder="በርዕስ ፈልግ / Search captions" aria-label="Search gallery">
+                </div>
+                <p class="status" id="status" role="status" aria-live="polite">በመጫን ላይ…</p>
+                <div class="gallery-grid" id="gallery-items"></div>
+                <p class="empty" id="empty" hidden>ምስል አልተገኘም።</p>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="item-modal" hidden>
+        <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <header class="modal-head">
+                <h2 id="modal-title">አዲስ የጋለሪ ፎቶ</h2>
+                <button class="btn btn-secondary" type="button" data-close aria-label="ዝጋ">×</button>
+            </header>
+            <form id="item-form">
+                <div class="modal-body">
+                    <div class="field"><label for="title">ርዕስ (English) *</label><input id="title" name="title" type="text" maxlength="160" required></div>
+                    <div class="field"><label for="title-am">ርዕስ በአማርኛ</label><input id="title-am" name="title_am" type="text" maxlength="160"></div>
+                    <div class="field"><label for="image">ፎቶ *</label><input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ወይም WebP; እስከ 5 MB። Leave empty to keep the current image when editing.</small></div>
+                    <img class="preview" id="preview" alt="" hidden>
+                    <div class="field"><label for="alt-text">የፎቶ መግለጫ (English)</label><input id="alt-text" name="alt_text" type="text" maxlength="240"></div>
+                    <div class="field"><label for="alt-text-am">የፎቶ መግለጫ በአማርኛ</label><input id="alt-text-am" name="alt_text_am" type="text" maxlength="240"></div>
+                    <div class="field"><label for="sort-order">የማሳያ ቅደም ተከተል</label><input id="sort-order" name="sort_order" type="number" min="0" step="1" value="0"></div>
+                    <label class="checkbox"><input id="published" name="is_published" type="checkbox" checked> በቀጥታ ድረ-ገጽ ላይ አሳይ / Publish live</label>
+                    <p class="status status--error" id="form-error" hidden></p>
+                </div>
+                <footer class="modal-foot">
+                    <button class="btn btn-secondary" type="button" data-close>ይቅር</button>
+                    <button class="btn btn-primary" id="save" type="submit">አስቀምጥ</button>
+                </footer>
+            </form>
+        </section>
+    </div>
+    <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+
+    <script type="module">
+        import { supabase, uploadImage, deleteImage } from '../js/supabase.js';
+        import { getCurrentUser, getUserProfile, getUserDisplayName, signOut } from '../js/auth.js';
+
+        const $ = (id) => document.getElementById(id);
+        const status = $('status');
+        const grid = $('gallery-items');
+        const modal = $('item-modal');
+        const form = $('item-form');
+        const preview = $('preview');
+        let items = [];
+        let editing = null;
+        let role = '';
+        let previewObjectUrl = '';
+
+        const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[char]);
+
+        function toast(message, error = false) {
+            const element = $('toast');
+            element.textContent = message;
+            element.classList.toggle('toast--error', error);
+            element.hidden = false;
+            window.setTimeout(() => { element.hidden = true; }, 4000);
+        }
+
+        function showStatus(message, error = false) {
+            status.textContent = message;
+            status.classList.toggle('status--error', error);
+            status.hidden = !message;
+        }
+
+        function render() {
+            const term = $('search').value.trim().toLowerCase();
+            const filtered = items.filter((item) =>
+                `${item.title} ${item.title_am || ''}`.toLowerCase().includes(term));
+            grid.innerHTML = filtered.map((item) => `
+                <article class="card">
+                    <img src="${esc(item.image_url)}" alt="${esc(item.alt_text || item.title)}" loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">${esc(item.title)}</p>
+                        ${item.title_am ? `<p class="card-sub">${esc(item.title_am)}</p>` : ''}
+                        <span class="badge${item.is_published ? '' : ' badge--draft'}">${item.is_published ? 'በድረ-ገጽ ላይ' : 'ረቂቅ'}</span>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary" type="button" data-edit="${esc(item.id)}">አስተካክል</button>
+                            <button class="btn btn-danger" type="button" data-delete="${esc(item.id)}">ሰርዝ</button>
+                        </div>
+                    </div>
+                </article>`).join('');
+            $('empty').hidden = filtered.length > 0;
+        }
+
+        async function loadItems() {
+            showStatus('ምስሎችን በመጫን ላይ…');
+            const { data, error } = await supabase.from('gallery_items')
+                .select('id, title, title_am, image_url, alt_text, alt_text_am, is_published, sort_order, created_at')
+                .order('sort_order', { ascending: true })
+                .order('created_at', { ascending: false });
+            if (error) {
+                showStatus(`የጋለሪ ምስሎችን መጫን አልተቻለም: ${error.message}`, true);
+                return;
+            }
+            items = data || [];
+            showStatus(items.length ? '' : 'ገና የጋለሪ ፎቶ አልተጨመረም።');
+            render();
+        }
+
+        function openForm(item = null) {
+            if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+            previewObjectUrl = '';
+            editing = item;
+            form.reset();
+            $('modal-title').textContent = item ? 'የጋለሪ ፎቶ አስተካክል' : 'አዲስ የጋለሪ ፎቶ';
+            form.elements.title.value = item?.title || '';
+            form.elements.title_am.value = item?.title_am || '';
+            form.elements.alt_text.value = item?.alt_text || '';
+            form.elements.alt_text_am.value = item?.alt_text_am || '';
+            form.elements.sort_order.value = item?.sort_order ?? 0;
+            form.elements.is_published.checked = item?.is_published ?? true;
+            form.elements.image.required = !item;
+            $('form-error').hidden = true;
+            preview.src = item?.image_url || '';
+            preview.hidden = !item?.image_url;
+            modal.hidden = false;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeForm() {
+            if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+            previewObjectUrl = '';
+            modal.hidden = true;
+            document.body.style.overflow = '';
+            editing = null;
+        }
+
+        async function imageIsReferenced(url, exceptId) {
+            const [galleryResult, propertyResult] = await Promise.all([
+                supabase.from('gallery_items').select('id').eq('image_url', url).neq('id', exceptId || '00000000-0000-0000-0000-000000000000').limit(1),
+                supabase.from('properties').select('id').contains('images', [url]).limit(1)
+            ]);
+            if (galleryResult.error) throw galleryResult.error;
+            if (propertyResult.error) throw propertyResult.error;
+            return galleryResult.data.length > 0 || propertyResult.data.length > 0;
+        }
+
+        async function removeImageIfUnused(url) {
+            if (!url || await imageIsReferenced(url)) return;
+            const { error } = await deleteImage(url);
+            if (error) throw error;
+        }
+
+        $('image').addEventListener('change', () => {
+            const file = $('image').files[0];
+            if (!file) return;
+            if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+            previewObjectUrl = URL.createObjectURL(file);
+            preview.src = previewObjectUrl;
+            preview.hidden = false;
+        });
+
+        $('add-item').addEventListener('click', () => openForm());
+        $('search').addEventListener('input', render);
+        grid.addEventListener('click', async (event) => {
+            const editButton = event.target.closest('[data-edit]');
+            const deleteButton = event.target.closest('[data-delete]');
+            if (editButton) {
+                openForm(items.find((item) => item.id === editButton.dataset.edit));
+                return;
+            }
+            if (deleteButton) {
+                const item = items.find((entry) => entry.id === deleteButton.dataset.delete);
+                if (!item || !window.confirm(`"${item.title}" ከጋለሪው ይሰረዝ?`)) return;
+                const { error } = await supabase.from('gallery_items').delete().eq('id', item.id);
+                if (error) { toast(`ማጥፋት አልተቻለም: ${error.message}`, true); return; }
+                items = items.filter((entry) => entry.id !== item.id);
+                render();
+                toast('ፎቶው ተሰርዟል።');
+                try { await removeImageIfUnused(item.image_url); }
+                catch (error) {
+                    console.error('Could not clean up gallery image:', error);
+                    toast(`ፎቶው ከጋለሪው ተሰርዟል ግን የማጠራቀሚያ ፎቶው ማጥፋት አልተቻለም: ${error.message || error}`, true);
+                }
+            }
+        });
+
+        document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', closeForm));
+        modal.addEventListener('click', (event) => { if (event.target === modal) closeForm(); });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !modal.hidden) closeForm();
+        });
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const save = $('save');
+            const file = $('image').files[0];
+            if (file && (file.size > 5 * 1024 * 1024 || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type))) {
+                $('form-error').textContent = 'እባክዎ ከ5 MB ያነሰ JPG, PNG ወይም WebP ፎቶ ይምረጡ።';
+                $('form-error').hidden = false;
+                return;
+            }
+
+            save.disabled = true;
+            let uploadedUrl = '';
+            try {
+                let imageUrl = editing?.image_url || '';
+                if (file) {
+                    const { data, error } = await uploadImage(file, 'gallery');
+                    if (error) throw error;
+                    imageUrl = data?.publicUrl || '';
+                    if (!imageUrl) throw new Error('የፎቶ የህዝብ አድራሻ አልተመለሰም።');
+                    uploadedUrl = imageUrl;
+                }
+
+                const payload = {
+                    title: form.elements.title.value.trim(),
+                    title_am: form.elements.title_am.value.trim() || null,
+                    image_url: imageUrl,
+                    alt_text: form.elements.alt_text.value.trim() || null,
+                    alt_text_am: form.elements.alt_text_am.value.trim() || null,
+                    sort_order: Number(form.elements.sort_order.value) || 0,
+                    is_published: form.elements.is_published.checked
+                };
+                const result = editing
+                    ? await supabase.from('gallery_items').update(payload).eq('id', editing.id)
+                    : await supabase.from('gallery_items').insert(payload);
+                if (result.error) throw result.error;
+                const oldUrl = editing?.image_url;
+                closeForm();
+                await loadItems();
+                toast('የጋለሪ መረጃ ተቀምጧል።');
+                if (oldUrl && oldUrl !== imageUrl) {
+                    try { await removeImageIfUnused(oldUrl); }
+                    catch (error) {
+                        console.error('Could not clean up replaced gallery image:', error);
+                        toast(`ለውጡ ተቀምጧል፣ ግን የቀድሞውን ፎቶ ማጥፋት አልተቻለም: ${error.message || error}`, true);
+                    }
+                }
+            } catch (error) {
+                if (uploadedUrl) {
+                    const { error: cleanupError } = await deleteImage(uploadedUrl);
+                    if (cleanupError) console.error('Could not remove failed gallery upload:', cleanupError);
+                }
+                $('form-error').textContent = `ማስቀመጥ አልተቻለም: ${error.message || error}`;
+                $('form-error').hidden = false;
+            } finally {
+                save.disabled = false;
+            }
+        });
+
+        async function init() {
+            const { user } = await getCurrentUser();
+            if (!user) { window.location.replace('login.html'); return; }
+            const { profile, error } = await getUserProfile(user.id);
+            if (error || !profile || !['admin', 'editor', 'viewer'].includes(profile.role)) {
+                showStatus(`የመለያ መረጃን ማረጋገጥ አልተቻለም: ${error?.message || 'የተፈቀደ የዳሽቦርድ ሚና አልተገኘም።'}`, true);
+                $('add-item').hidden = true;
+                return;
+            }
+            role = profile.role;
+            const name = profile.full_name || getUserDisplayName(user);
+            $('user-name').textContent = name;
+            $('user-avatar').textContent = name.split(/\s+/).slice(0, 2).map((part) => part[0] || '').join('').toUpperCase();
+            $('user-role').textContent = role;
+            $('logout').addEventListener('click', async () => {
+                await signOut();
+                window.location.replace('login.html');
+            });
+            await loadItems();
+        }
+
+        init().catch((error) => {
+            console.error('Gallery admin failed to initialize:', error);
+            showStatus(`ገጹን ማስነሳት አልተቻለም: ${error.message || error}`, true);
+        });
+    </script>
+</body>
+</html>
