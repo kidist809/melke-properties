@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="am">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2481,6 +2481,14 @@ body.admin-body {
     background: var(--gold);
     border-radius: 0 3px 3px 0;
 }
+.sidebar__menu-label { display: flex; flex-direction: column; line-height: 1.25; }
+.sidebar__menu-label small {
+    font-size: .62rem;
+    font-weight: 500;
+    letter-spacing: .04em;
+    opacity: .55;
+    text-transform: uppercase;
+}
 
 .sidebar__footer {
     padding-top: 20px;
@@ -2930,6 +2938,7 @@ body.admin-body {
 }
 
     </style>
+    <link rel="stylesheet" href="../css/admin-mobile.css">
 </head>
 <body>
     <div class="admin-layout">
@@ -2949,7 +2958,7 @@ body.admin-body {
                         </a>
                     </li>
                     <li class="sidebar__menu-item">
-                        <a href="projects.html" class="sidebar__menu-link">
+                        <a href="projects.html" class="sidebar__menu-link active" aria-current="page">
                             <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
                             <span class="sidebar__menu-label">ፕሮጀክቶች<small>Projects</small></span>
                         </a>
@@ -2999,7 +3008,7 @@ body.admin-body {
 
         <main class="main">
             <header class="main__header">
-                <h1 class="main__title">ፕሮጀክቶች<small>Projects</small></h1>
+                <h1 class="main__title">ፕሮጀክቶች</h1>
             </header>
 
             <div class="main__content">
@@ -3009,7 +3018,7 @@ body.admin-body {
                         <input type="search" id="project-search" placeholder="ፕሮጀክቶችን ፈልግ...">
                     </label>
                     <select class="admin-select" id="project-filter">
-                        <option value="all">ሁሉም ዓይነቶች</option>
+                        <option value="all">ሁሉም ፕሮጀክቶች</option>
                     </select>
                     <button type="button" class="btn btn--primary" id="add-project-btn">ፕሮጀክት ጨምር</button>
                     <button type="button" class="btn btn--outline" id="export-projects-btn">አውጣ</button>
@@ -3022,9 +3031,7 @@ body.admin-body {
                         <thead>
                             <tr>
                                 <th>ፕሮጀክት</th>
-                                <th>ዓይነት</th>
-                                <th>ቦታ</th>
-                                <th>ዋጋ</th>
+                                <th>ዝርዝር</th>
                                 <th>ሁኔታ</th>
                                 <th>ተግባራት</th>
                             </tr>
@@ -3054,50 +3061,15 @@ body.admin-body {
                                 <option value="Kazanchis"></option>
                             </datalist>
                         </div>
-                        <div>
-                            <label for="project-category">ዓይነት</label>
-                            <select id="project-category" name="category" required>
-                                <option>ቪላ</option>
-                                <option>አፓርታማ</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="project-location">ቦታ (አካባቢ)</label>
-                            <input type="text" id="project-location" name="location" placeholder="ለምሳሌ፡ አትላስ ዙሪያ" required>
-                        </div>
                         <div class="full">
-                            <label for="project-description">ዝርዝር (ስፋት፣ ሞዴል ወይም አስፈላጊ መረጃ)</label>
-                            <textarea id="project-description" name="description" placeholder="የፕሮጀክቱን ሞዴል፣ ስፋት እና ሌሎች አስፈላጊ መረጃዎች ይጻፉ..." required></textarea>
-                        </div>
-                        <div>
-                            <label for="project-price">ዋጋ (ብር)</label>
-                            <input type="number" id="project-price" name="price" min="0" step="1" placeholder="ለምሳሌ፡ 12000000">
-                        </div>
-                        <div>
-                            <label for="project-negotiable">ድርድር</label>
-                            <select id="project-negotiable" name="negotiable">
-                                <option value="yes">ድርድር አለው</option>
-                                <option value="no">ድርድር የለውም</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="project-bedrooms">የመኝታ ክፍሎች</label>
-                            <input type="number" id="project-bedrooms" name="bedrooms" min="0" step="1" placeholder="ለምሳሌ፡ 3">
-                        </div>
-                        <div>
-                            <label for="project-showers">ሻወር / መታጠቢያዎች</label>
-                            <input type="number" id="project-showers" name="showers" min="0" step="1" placeholder="ለምሳሌ፡ 2">
-                        </div>
-                        <div class="full">
-                            <label for="project-area">ስፋት (ካሬ ኪሎሜትር)</label>
-                            <input type="number" id="project-area" name="area" min="1" step="1" placeholder="ለምሳሌ፡ 1">
-                            <p class="admin-form-hint">ከ1 ኪሜ² ጀምሮ ሙሉ ቁጥር ያስገቡ።</p>
+                            <label for="project-description">ዝርዝር</label>
+                            <textarea id="project-description" name="description" placeholder="ስለ ፕሮጀክቱ በአጭሩ ይጻፉ..." required></textarea>
                         </div>
                         <div class="full admin-photo-fields">
-                            <p class="admin-form-hint">ቢያንስ 1 JPG፣ PNG ወይም WebP ስዕል ይምረጡ። እስከ 4 ስዕሎች፣ እያንዳንዳቸው ከ5 MB በታች።</p>
+                            <p class="admin-form-hint">ቢያንስ 2 ስዕሎች ይምረጡ (ከስልክ ወይም ከኮምፒውተር)። እስከ 4 ስዕሎች መጨመር ይችላሉ።</p>
                             <div class="admin-photo-grid">
                                 <div class="admin-photo-slot">
-                                    <label for="project-photo1">ስዕል 1 (ይገደዳል)</label>
+                                    <label for="project-photo1">ስዕል 1 (ይገደድ)</label>
                                     <input type="file" id="project-photo1" accept="image/jpeg,image/png,image/webp" data-image-slot="1">
                                     <input type="hidden" id="project-image1" name="image1">
                                     <div class="admin-photo-preview" data-preview="1" hidden></div>
@@ -3139,60 +3111,21 @@ body.admin-body {
     </div>
 
     <script type="module">
-        import {
+import {
     getCurrentUser,
+    getUserDisplayName,
     getUserProfile,
+    initAdminAuth,
     signOut
-} from './auth.js';
-        import { supabase, uploadImage, deleteImage } from '../js/supabase.js';
-/* =============================================================
-   Melke Properties — Demo admin authentication
-   -------------------------------------------------------------
-   This is a front-end demo only. Replace signIn() with a real
-   backend call (HTTPS) before using this in production.
-   ============================================================= */
-
-// const DEMO_ADMIN = {
-//     email: 'admin@melkeproperties.com',
-//     password: 'admin123'
-// };
-
-// const SESSION_KEY = 'melke_admin_session';
-
-// async function signIn(email, password) {
-//     try {
-//         // Simulate network latency so the loading state is visible.
-//         await new Promise((resolve) => setTimeout(resolve, 420));
-
-//         if (email === DEMO_ADMIN.email && password === DEMO_ADMIN.password) {
-//             const user = { email: DEMO_ADMIN.email, name: 'Melke Admin' };
-//             sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
-//             return { user, error: null };
-//         }
-
-//         return { user: null, error: new Error('Invalid email or password. Please try again.') };
-//     } catch (error) {
-//         return { user: null, error };
-//     }
-// }
-
-// async function handleLoginRedirect() {
-//     // Replace with your dashboard route when the real admin area is ready.
-//     window.location.href = 'dashboard.html';
-// }
-
-// function getSession() {
-//     try {
-//         return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
-//     } catch (_) {
-//         return null;
-//     }
-// }
-
-// function signOut() {
-//     sessionStorage.removeItem(SESSION_KEY);
-//     window.location.href = 'login.html';
-// }
+} from '../js/auth.js';
+import {
+    createProject as createSupabaseProject,
+    deleteProject as deleteSupabaseProject,
+    generateSlug,
+    getAllProjectsAdmin,
+    updateProject as updateSupabaseProject
+} from '../js/projects.js';
+import { deleteImage, uploadImage } from '../js/supabase.js';
 
 /* =============================================================
    Properties data & rendering
@@ -3201,141 +3134,203 @@ body.admin-body {
    fetch('/api/properties') call when your backend is ready.
    ============================================================= */
 
+/* Extra interior photos reused as a lightweight photo strip on detail pages. */
+const DETAIL_PHOTOS = [
+    'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
+    'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80',
+    'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80'
+];
+
 const PROPERTIES = [
     {
         id: 'p-001',
         title: 'Bole Signature Apartment',
+        project: 'Bole Atlas',
+        type: 'አፓርታማ',
         location: 'Bole, Addis Ababa',
-        type: 'Apartment',
-        beds: 3,
-        baths: 2,
-        area: '180 m²',
-        price: '$480,000',
+        description: 'A beautifully finished three-bedroom apartment in Bole Atlas with generous living space and quality finishes throughout.',
+        bedrooms: '3',
+        showers: '2',
+        area: '1',
+        price: '57600000',
+        negotiable: 'yes',
         badge: 'For Sale',
         image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80',
+        images: [
+            'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80',
+            ...DETAIL_PHOTOS
+        ],
         featured: true,
         link: 'properties.html'
     },
     {
         id: 'p-002',
         title: 'Kazanchis Skyline Suite',
+        project: 'Kazanchis',
+        type: 'አፓርታማ',
         location: 'Kazanchis, Addis Ababa',
-        type: 'Penthouse',
-        beds: 4,
-        baths: 3,
-        area: '265 m²',
-        price: '$725,000',
+        description: 'A bright skyline suite in Kazanchis with four bedrooms, city views and premium shared amenities.',
+        bedrooms: '4',
+        showers: '3',
+        area: '1',
+        price: '87000000',
+        negotiable: 'yes',
         badge: 'Featured',
         image: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=80',
+        images: [
+            'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=80',
+            ...DETAIL_PHOTOS
+        ],
         featured: true,
         link: 'properties.html'
     },
     {
         id: 'p-003',
         title: 'Saris Garden Villa',
+        project: 'Bole Atlas',
+        type: 'ቪላ',
         location: 'Saris, Addis Ababa',
-        type: 'Villa',
-        beds: 5,
-        baths: 4,
-        area: '340 m²',
-        price: '$890,000',
+        description: 'A private garden villa with five bedrooms, expansive outdoor space and a calm residential setting.',
+        bedrooms: '5',
+        showers: '4',
+        area: '2',
+        price: '106800000',
+        negotiable: 'no',
         badge: 'For Sale',
         image: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1000&q=80',
+        images: [
+            'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1000&q=80',
+            ...DETAIL_PHOTOS
+        ],
         featured: true,
         link: 'properties.html'
     },
     {
         id: 'p-004',
         title: 'Megenagna Modern Loft',
+        project: 'Bole Atlas',
+        type: 'አፓርታማ',
         location: 'Megenagna, Addis Ababa',
-        type: 'Loft',
-        beds: 2,
-        baths: 2,
-        area: '120 m²',
-        price: '$320,000',
+        description: 'A compact modern loft with two bedrooms, ideal for professionals who want to be close to the city centre.',
+        bedrooms: '2',
+        showers: '2',
+        area: '1',
+        price: '38400000',
+        negotiable: 'yes',
         badge: 'New',
         image: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=80',
+        images: [
+            'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=80',
+            ...DETAIL_PHOTOS
+        ],
         featured: true,
         link: 'properties.html'
     },
     {
         id: 'p-005',
         title: 'Lideta Family Home',
+        project: 'Kazanchis',
+        type: 'ቪላ',
         location: 'Lideta, Addis Ababa',
-        type: 'Townhouse',
-        beds: 4,
-        baths: 3,
-        area: '230 m²',
-        price: '$560,000',
+        description: 'A comfortable family home with four bedrooms, a private compound and easy access to schools and shops.',
+        bedrooms: '4',
+        showers: '3',
+        area: '2',
+        price: '67200000',
+        negotiable: 'yes',
         badge: 'For Sale',
         image: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1000&q=80',
+        images: [
+            'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1000&q=80',
+            ...DETAIL_PHOTOS
+        ],
         featured: true,
         link: 'properties.html'
     },
     {
         id: 'p-006',
         title: 'Piassa Heritage Flat',
+        project: 'Kazanchis',
+        type: 'አፓርታማ',
         location: 'Piassa, Addis Ababa',
-        type: 'Apartment',
-        beds: 3,
-        baths: 2,
-        area: '165 m²',
-        price: '$410,000',
+        description: 'A characterful heritage flat with three bedrooms and tall windows in the historic heart of the city.',
+        bedrooms: '3',
+        showers: '2',
+        area: '1',
+        price: '49200000',
+        negotiable: 'no',
         badge: 'For Sale',
         image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80',
+        images: [
+            'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80',
+            ...DETAIL_PHOTOS
+        ],
         featured: true,
         link: 'properties.html'
     },
     {
         id: 'p-007',
         title: 'Bole Grand Penthouse',
+        project: 'Bole Atlas',
+        type: 'አፓርታማ',
         location: 'Bole, Addis Ababa',
-        type: 'Penthouse',
-        beds: 4,
-        baths: 3,
-        area: '300 m²',
-        price: '$950,000',
+        description: 'A grand four-bedroom penthouse with panoramic views, a private terrace and high-end finishes.',
+        bedrooms: '4',
+        showers: '3',
+        area: '2',
+        price: '114000000',
+        negotiable: 'yes',
         badge: 'New',
         image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80',
+        images: [
+            'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80',
+            ...DETAIL_PHOTOS
+        ],
         featured: false,
         link: 'properties.html'
     },
     {
         id: 'p-008',
         title: 'Kazanchis Studio',
+        project: 'Kazanchis',
+        type: 'አፓርታማ',
         location: 'Kazanchis, Addis Ababa',
-        type: 'Apartment',
-        beds: 1,
-        baths: 1,
-        area: '75 m²',
-        price: '$210,000',
+        description: 'A smart one-bedroom studio in Kazanchis, perfect for a first home or a city-centre investment.',
+        bedrooms: '1',
+        showers: '1',
+        area: '1',
+        price: '25200000',
+        negotiable: 'no',
         badge: 'For Sale',
         image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1000&q=80',
+        images: [
+            'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1000&q=80',
+            ...DETAIL_PHOTOS
+        ],
         featured: false,
         link: 'properties.html'
     },
     {
         id: 'p-009',
         title: 'Saris Estate Villa',
+        project: 'Bole Atlas',
+        type: 'ቪላ',
         location: 'Saris, Addis Ababa',
-        type: 'Villa',
-        beds: 6,
-        baths: 5,
-        area: '420 m²',
-        price: '$1,150,000',
+        description: 'A six-bedroom estate villa with landscaped grounds, staff quarters and generous entertaining spaces.',
+        bedrooms: '6',
+        showers: '5',
+        area: '3',
+        price: '138000000',
+        negotiable: 'yes',
         badge: 'Luxury',
         image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=80',
+        images: [
+            'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=80',
+            ...DETAIL_PHOTOS
+        ],
         featured: false,
         link: 'properties.html'
     }
-];
-
-/* Extra interior photos reused as a lightweight photo strip on detail pages.
-   Replace with each property's own images when your backend is ready. */
-const DETAIL_PHOTOS = [
-    'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80'
 ];
 
 const escapeHtml_properties = (value = '') => String(value)
@@ -3348,6 +3343,77 @@ const escapeHtml_properties = (value = '') => String(value)
 /* ---------- Admin edits (stored in the browser) ---------- */
 const PROPERTY_STORAGE_KEY = 'melke_admin_properties';
 const PROPERTY_DELETED_KEY = 'melke_admin_properties_deleted';
+
+function propertyImages(property = {}) {
+    const values = [
+        ...(Array.isArray(property.images) ? property.images : []),
+        property.image,
+        property.image1,
+        property.image2,
+        property.image3,
+        property.image4
+    ];
+
+    return values
+        .map((value) => String(value || '').trim())
+        .filter((value, index, list) => value && list.indexOf(value) === index)
+        .slice(0, 4);
+}
+
+function normaliseNegotiable(value) {
+    if (value === true || value === 'yes') return 'yes';
+    if (value === false || value === 'no') return 'no';
+    return '';
+}
+
+function normalisePropertyRecord(property = {}) {
+    const rawImages = propertyImages(property);
+    let images = rawImages;
+    if (!images.length) {
+        images = DETAIL_PHOTOS.slice(0, 4);
+    } else if (images.length < 2) {
+        images = [...images, ...DETAIL_PHOTOS]
+            .filter((value, index, list) => value && list.indexOf(value) === index)
+            .slice(0, 4);
+    }
+
+    const bedrooms = String(property.bedrooms ?? property.beds ?? '').trim();
+    const showers = String(property.showers ?? property.baths ?? '').trim();
+    const project = typeof property.project === 'object' && property.project
+        ? String(property.project.name || '').trim()
+        : String(property.project || '').trim();
+    const location = String(property.location || '').trim();
+    const title = String(property.title || '').trim();
+    const type = String(property.type || 'አፓርታማ').trim();
+    const price = String(property.price ?? '').trim();
+    const negotiable = normaliseNegotiable(property.negotiable);
+
+    return {
+        ...property,
+        id: property.id,
+        title,
+        project,
+        type,
+        location,
+        description: String(property.description || '').trim(),
+        price,
+        negotiable,
+        bedrooms,
+        showers,
+        beds: bedrooms,
+        baths: showers,
+        area: String(property.area ?? '').trim(),
+        images,
+        image: images[0] || '',
+        image1: images[0] || '',
+        image2: images[1] || '',
+        image3: images[2] || '',
+        image4: images[3] || '',
+        badge: String(property.badge || 'For Sale').trim(),
+        featured: Boolean(property.featured),
+        link: 'properties.html'
+    };
+}
 
 function readPropertyOverrides() {
     try {
@@ -3377,13 +3443,17 @@ function writePropertyDeleted(ids) {
 
 function mergedProperties() {
     const deleted = new Set(readPropertyDeleted());
-    const byId = new Map(PROPERTIES.map((property) => [String(property.id), property]));
+    const byId = new Map();
+
+    PROPERTIES.forEach((property) => {
+        byId.set(String(property.id), normalisePropertyRecord(property));
+    });
 
     readPropertyOverrides().forEach((property) => {
         if (!property || property.id == null) return;
         const id = String(property.id);
         if (deleted.has(id)) return;
-        byId.set(id, { ...(byId.get(id) || {}), ...property, id });
+        byId.set(id, normalisePropertyRecord({ ...(byId.get(id) || {}), ...property, id }));
     });
 
     return [...byId.values()].filter((property) => !deleted.has(String(property.id)));
@@ -3416,23 +3486,28 @@ function withPropertyDetails(property) {
 
     const areaValue = Number(String(property.area || '').match(/[\d.]+/)?.[0]) || null;
     const priceValue = Number(String(property.price || '').replace(/[^0-9.]/g, '')) || null;
-    // Demo-only conversion so the original ETB detail fields have realistic sample values.
-    const priceInEtb = priceValue ? priceValue * 120 : null;
+    const projectName = typeof property.project === 'object' && property.project
+        ? property.project.name
+        : String(property.project || property.location.split(',')[0] || '').trim();
+    const negotiable = normaliseNegotiable(property.negotiable);
+    const availability = negotiable === 'yes'
+        ? 'ድርድር አለው'
+        : negotiable === 'no'
+            ? 'ድርድር የለውም'
+            : property.availability || property.badge || 'Available';
 
     return {
         ...property,
-        images: Array.isArray(property.images) && property.images.length
-            ? property.images
-            : [property.image, ...DETAIL_PHOTOS],
-        availability: property.availability || property.badge || 'Available',
-        project: property.project || { name: property.location.split(',')[0].trim() },
+        images: propertyImages(property).length ? propertyImages(property) : [property.image, ...DETAIL_PHOTOS].filter(Boolean),
+        availability,
+        project: { name: projectName || 'Melke Properties' },
         description: property.description ||
-            `A beautifully finished ${property.beds}-bedroom ${property.type.toLowerCase()} in ${property.location}, offering generous living space, quality finishes and easy access to the city's key amenities.`,
+            `A beautifully finished ${property.bedrooms || '—'}-bedroom ${property.type} in ${property.location}, offering generous living space, quality finishes and easy access to the city's key amenities.`,
         floor_number: property.floor_number ?? 'To be confirmed',
         size_sqm: property.size_sqm ?? areaValue,
-        price_per_sqm: property.price_per_sqm ?? (priceInEtb && areaValue ? Math.round(priceInEtb / areaValue) : null),
-        total_price: property.total_price ?? priceInEtb,
-        price_currency: property.price_currency || (String(property.price || '').includes('$') ? 'USD' : 'ETB')
+        price_per_sqm: property.price_per_sqm ?? (priceValue && areaValue ? Math.round(priceValue / areaValue) : null),
+        total_price: property.total_price ?? priceValue,
+        price_currency: property.price_currency || 'ETB'
     };
 }
 
@@ -3452,6 +3527,29 @@ async function getPropertyById(id) {
     }
 }
 
+function propertyPriceLabel(value) {
+    const text = String(value ?? '').trim();
+    if (!text) return '';
+
+    if (/[^0-9.,\s]/.test(text)) return text;
+    const numeric = Number(text.replace(/,/g, ''));
+    return Number.isFinite(numeric) ? `${numeric.toLocaleString('en-US')} ብር` : text;
+}
+
+function propertyAreaLabel(value) {
+    const text = String(value ?? '').trim();
+    if (!text) return '';
+    return /[a-z²]/i.test(text) ? text : `${text} ኪሜ²`;
+}
+
+function propertyDealLabel(property = {}) {
+    return property.negotiable === 'yes'
+        ? 'ድርድር አለው'
+        : property.negotiable === 'no'
+            ? 'ድርድር የለውም'
+            : '';
+}
+
 function renderPropertiesGrid(properties = [], container) {
     if (!container) return;
 
@@ -3460,28 +3558,33 @@ function renderPropertiesGrid(properties = [], container) {
         return;
     }
 
-    container.innerHTML = properties.map((property) => `
+    container.innerHTML = properties.map((property) => {
+        const images = propertyImages(property);
+        const heroImage = images[0] || property.image || '';
+        const deal = propertyDealLabel(property);
+
+        return `
         <article class="property-card" data-type="${escapeHtml_properties(property.type)}">
             <div class="property-card__media">
-                <img src="${escapeHtml_properties(property.image)}" alt="${escapeHtml_properties(property.title)}" loading="lazy">
-                <span class="property-card__badge">${escapeHtml_properties(property.badge)}</span>
+                <img src="${escapeHtml_properties(heroImage)}" alt="${escapeHtml_properties(property.title)}" loading="lazy">
+                <span class="property-card__badge">${escapeHtml_properties(property.type)}</span>
                 <button class="property-card__fav" type="button" aria-label="Save ${escapeHtml_properties(property.title)}" aria-pressed="false">♡</button>
             </div>
             <div class="property-card__body">
                 <div class="property-card__top">
                     <span class="card__eyebrow">📍 ${escapeHtml_properties(property.location)}</span>
-                    <span class="property-card__type">${escapeHtml_properties(property.type)}</span>
+                    <span class="property-card__type">${escapeHtml_properties(property.project || 'Melke')}</span>
                 </div>
                 <h3 class="card__title">${escapeHtml_properties(property.title)}</h3>
                 <div class="property-card__meta">
-                    <span>${escapeHtml_properties(property.beds)} Beds</span>
-                    <span>${escapeHtml_properties(property.baths)} Baths</span>
-                    <span>${escapeHtml_properties(property.area)}</span>
+                    <span>${escapeHtml_properties(property.bedrooms || '—')} Beds</span>
+                    <span>${escapeHtml_properties(property.showers || '—')} Baths</span>
+                    <span>${escapeHtml_properties(propertyAreaLabel(property.area))}</span>
                 </div>
                 <div class="property-card__bottom">
                     <div class="property-card__price">
-                        <small>Starting at</small>
-                        <strong>${escapeHtml_properties(property.price)}</strong>
+                        <small>${escapeHtml_properties(deal || 'Starting at')}</small>
+                        <strong>${escapeHtml_properties(propertyPriceLabel(property.price))}</strong>
                     </div>
                     <a class="card__link" href="property-details.html?id=${encodeURIComponent(property.id)}">
                         View details <span aria-hidden="true">→</span>
@@ -3489,7 +3592,8 @@ function renderPropertiesGrid(properties = [], container) {
                 </div>
             </div>
         </article>
-    `).join('');
+        `;
+    }).join('');
 
     document.dispatchEvent(new CustomEvent('content:rendered', { detail: { type: 'properties' } }));
 }
@@ -3500,20 +3604,10 @@ function getPropertyList() {
 
 function saveProperty(property = {}) {
     const id = String(property.id || `property-${Date.now()}`);
-    const item = {
-        id,
-        title: String(property.title || '').trim(),
-        location: String(property.location || '').trim(),
-        type: String(property.type || 'Apartment').trim(),
-        beds: String(property.beds || '').trim(),
-        baths: String(property.baths || '').trim(),
-        area: String(property.area || '').trim(),
-        price: String(property.price || '').trim(),
-        badge: String(property.badge || 'For Sale').trim(),
-        image: String(property.image || '').trim(),
-        featured: Boolean(property.featured),
-        link: 'properties.html'
-    };
+    const item = normalisePropertyRecord({
+        ...property,
+        id
+    });
 
     const stored = readPropertyOverrides().filter((entry) => String(entry.id) !== id);
     stored.push(item);
@@ -3539,10 +3633,11 @@ function resetProperties() {
 }
 
 /* =============================================================
-   Project records and rendering
+   Projects data & rendering
    -------------------------------------------------------------
-   Project records are stored in Supabase and shared with the
-   public projects pages.
+   Projects are the two Melke developments. Each project keeps a
+   name, a short description and a small photo gallery. Individual
+   listings (price, bedrooms, showers, area) live in Properties.
    ============================================================= */
 
 const escapeHtml = (value = '') => String(value)
@@ -3552,13 +3647,15 @@ const escapeHtml = (value = '') => String(value)
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
 
-/* The typed place is free text; known broad areas still get Amharic labels. */
-function normaliseProjectLocation(value = '') {
-    return String(value ?? '').trim();
-}
+const PROJECT_TITLE_LABELS = {
+    'Bole Atlas': 'ቦሌ አትላስ',
+    'Kazanchis': 'ካዛንቺስ'
+};
 
 function projectImages(project = {}) {
     const values = [
+        project.main_image,
+        ...(Array.isArray(project.gallery_images) ? project.gallery_images : []),
         ...(Array.isArray(project.images) ? project.images : []),
         project.image,
         project.image1,
@@ -3573,44 +3670,17 @@ function projectImages(project = {}) {
         .slice(0, 4);
 }
 
-function projectLocationLabel(project = {}) {
-    const custom = String(project.locationLabel || '').trim();
-    if (custom) return custom;
-
-    return String(project.location || '').trim();
-}
-
-function hasProjectValue(value) {
-    return value !== undefined && value !== null && String(value).trim() !== '';
-}
-
-function formatProjectAmount(value) {
-    const text = String(value ?? '').trim();
-    if (!text) return '';
-
-    const numeric = Number(text.replace(/,/g, ''));
-    return Number.isFinite(numeric) ? numeric.toLocaleString('en-US') : text;
-}
-
 function normaliseProjectRecord(project = {}) {
     const images = projectImages(project);
+    const title = String(project.title || project.name || '').trim();
 
     return {
         ...project,
-        title: String(project.title || project.name || '').trim(),
-        category: String(project.category || 'ቪላ').trim(),
-        location: normaliseProjectLocation(project.location),
-        locationLabel: String(project.locationLabel || '').trim() || normaliseProjectLocation(project.location),
+        id: project.id,
+        title,
+        location: String(project.location || title).trim(),
+        locationLabel: PROJECT_TITLE_LABELS[title] || project.location || title,
         description: String(project.description || '').trim(),
-        area: String(project.area || '').trim(),
-        price: String(project.price || '').trim(),
-        negotiable: project.negotiable === true || project.negotiable === 'yes'
-            ? 'yes'
-            : project.negotiable === false || project.negotiable === 'no'
-                ? 'no'
-                : '',
-        bedrooms: String(project.bedrooms ?? '').trim(),
-        showers: String(project.showers ?? '').trim(),
         images,
         image: images[0] || '',
         image1: images[0] || '',
@@ -3618,21 +3688,8 @@ function normaliseProjectRecord(project = {}) {
         image3: images[2] || '',
         image4: images[3] || '',
         featured: Boolean(project.featured),
-        link: project.link || `project-details.html?slug=${encodeURIComponent(project.slug || '')}`
+        link: 'projects.html'
     };
-}
-
-function projectFromDatabase(project) {
-    const images = [project.main_image, ...(Array.isArray(project.gallery_images) ? project.gallery_images : [])]
-        .filter(Boolean);
-
-    return normaliseProjectRecord({
-        ...project,
-        title: project.name,
-        images,
-        negotiable: project.negotiable,
-        link: `project-details.html?slug=${encodeURIComponent(project.slug || '')}`
-    });
 }
 
 /**
@@ -3640,206 +3697,115 @@ function projectFromDatabase(project) {
  * @returns {Promise<{ data: Array, error: Error|null }>}
  */
 async function getProjects({ featured = false, limit = 6 } = {}) {
-    let query = supabase.from('projects')
-        .select('*')
-        .in('status', ['active', 'completed'])
-        .order('created_at', { ascending: false });
+    try {
+        const { data: records, error } = await getAllProjectsAdmin();
+        if (error) throw error;
 
-    if (featured) query = query.eq('featured', true);
-    if (limit) query = query.limit(limit);
+        let data = (records || []).map(normaliseProjectRecord);
+        if (featured) data = data.filter((project) => project.featured);
 
-    const { data, error } = await query;
-    return {
-        data: (data || []).map(projectFromDatabase),
-        error
-    };
+        return { data: data.slice(0, limit), error: null };
+    } catch (error) {
+        console.error('Could not load projects:', error);
+        return { data: [], error };
+    }
 }
 
-async function getProjectList() {
-    const { data, error } = await supabase.from('projects')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-    if (error) throw error;
-    return (data || []).map(projectFromDatabase);
-}
-
-function projectSlug(value) {
-    return String(value || '')
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '') || `project-${Date.now()}`;
-}
-
-function isManagedProjectImage(url) {
-    return String(url || '').includes('/storage/v1/object/public/property-images/projects/');
-}
-
-async function cleanProjectImages(urls) {
-    const errors = [];
-    for (const url of new Set(urls.filter(isManagedProjectImage))) {
+async function removeUploadedProjectImages(urls) {
+    for (const url of urls) {
         try {
             const { error } = await deleteImage(url);
-            if (error) errors.push(error.message || String(error));
+            if (error) console.error('Could not clean up uploaded project image:', error);
         } catch (error) {
-            errors.push(error.message || String(error));
+            console.error('Could not clean up uploaded project image:', error);
         }
     }
-    return errors;
 }
 
-async function saveProject(project = {}) {
-    const existing = project.id
-        ? await supabase.from('projects')
-            .select('status, main_image, gallery_images')
-            .eq('id', project.id)
-            .single()
-        : { data: null, error: null };
-
-    if (existing.error) throw existing.error;
-
-    const uploadedImages = [];
-    const imageUrls = [];
+async function uploadProjectImages(images) {
+    const uploadedUrls = [];
+    const savedImages = [];
 
     try {
-        for (const slot of project.imageSlots || []) {
-            if (slot.file) {
-                if (!['image/jpeg', 'image/png', 'image/webp'].includes(slot.file.type)) {
-                    throw new Error('Choose a JPG, PNG, or WebP image.');
-                }
-                if (slot.file.size > 5 * 1024 * 1024) {
-                    throw new Error('Project images must be 5 MB or smaller.');
-                }
-
-                const { data, error } = await uploadImage(slot.file, 'projects');
-                if (error) throw error;
-                if (!data?.publicUrl) throw new Error('Could not get the uploaded project image URL.');
-                imageUrls.push(data.publicUrl);
-                uploadedImages.push(data.publicUrl);
-            } else if (slot.url) {
-                imageUrls.push(slot.url);
+        for (const [index, image] of images.entries()) {
+            if (!image.startsWith('data:')) {
+                savedImages.push(image);
+                continue;
             }
+
+            const response = await fetch(image);
+            if (!response.ok) throw new Error('Could not process the selected project image.');
+            const blob = await response.blob();
+            const extensionByType = {
+                'image/jpeg': 'jpg',
+                'image/png': 'png',
+                'image/webp': 'webp'
+            };
+            const extension = extensionByType[blob.type];
+            if (!extension) throw new Error('Project images must be JPG, PNG, or WebP files.');
+
+            const file = new File(
+                [blob],
+                `project-${Date.now()}-${Math.random().toString(36).slice(2)}-${index}.${extension}`,
+                { type: blob.type }
+            );
+            const { data, error } = await uploadImage(file, 'projects');
+            if (error) throw error;
+            if (!data?.publicUrl) throw new Error('The image upload did not return a public URL.');
+
+            savedImages.push(data.publicUrl);
+            uploadedUrls.push(data.publicUrl);
         }
-
-        const optionalNumber = (value) => {
-            const text = String(value ?? '').trim();
-            if (!text) return null;
-            const number = Number(text);
-            if (!Number.isFinite(number)) throw new Error('Enter a valid number for project details.');
-            return number;
-        };
-
-        const record = {
-            name: String(project.title || '').trim(),
-            slug: projectSlug(project.title),
-            category: String(project.category || '').trim(),
-            location: String(project.location || '').trim(),
-            description: String(project.description || '').trim(),
-            price: optionalNumber(project.price),
-            negotiable: project.negotiable === 'yes',
-            bedrooms: optionalNumber(project.bedrooms),
-            showers: optionalNumber(project.showers),
-            area: optionalNumber(project.area),
-            main_image: imageUrls[0],
-            gallery_images: imageUrls.slice(1),
-            featured: Boolean(project.featured),
-            status: existing.data?.status || 'active'
-        };
-
-        const result = project.id
-            ? await supabase.from('projects').update(record).eq('id', project.id).select().single()
-            : await supabase.from('projects').insert(record).select().single();
-
-        if (result.error) throw result.error;
-
-        const previousImages = existing.data
-            ? [existing.data.main_image, ...(existing.data.gallery_images || [])]
-            : [];
-        const removedImages = previousImages.filter((url) => url && !imageUrls.includes(url));
-        const cleanupErrors = await cleanProjectImages(removedImages);
-
-        return {
-            data: projectFromDatabase(result.data),
-            warning: cleanupErrors.length
-                ? `Project saved, but some old images could not be removed: ${cleanupErrors.join('; ')}`
-                : ''
-        };
     } catch (error) {
-        const cleanupErrors = await cleanProjectImages(uploadedImages);
-        if (cleanupErrors.length) {
-            throw new Error(`${error.message}; uploaded image cleanup failed: ${cleanupErrors.join('; ')}`);
-        }
+        await removeUploadedProjectImages(uploadedUrls);
         throw error;
     }
+
+    return { images: savedImages, uploadedUrls };
 }
 
-async function deleteProject(id) {
-    const { count, error: propertiesError } = await supabase.from('properties')
-        .select('id', { count: 'exact', head: true })
-        .eq('project_id', id);
+async function persistProject(project) {
+    const { data: projects, error: loadError } = await getAllProjectsAdmin();
+    if (loadError) throw loadError;
 
-    if (propertiesError) throw propertiesError;
-    if (count > 0) {
-        throw new Error('This project has properties linked to it. Move or delete those properties first.');
+    const existing = (projects || []).find((item) => String(item.id) === String(project.id || ''));
+    if (project.id && !existing) throw new Error('This project no longer exists. Refresh and try again.');
+
+    const title = String(project.title || '').trim();
+    const baseSlug = existing?.name === title
+        ? existing.slug
+        : generateSlug(title) || `project-${Date.now()}`;
+    let slug = baseSlug;
+    let suffix = 2;
+    while ((projects || []).some((item) =>
+        String(item.id) !== String(project.id || '') && item.slug === slug
+    )) {
+        slug = `${baseSlug}-${suffix}`;
+        suffix += 1;
     }
 
-    const { data: project, error: projectError } = await supabase.from('projects')
-        .select('main_image, gallery_images')
-        .eq('id', id)
-        .single();
+    const { images, uploadedUrls } = await uploadProjectImages(project.images);
+    const record = {
+        name: title,
+        slug,
+        location: title,
+        description: String(project.description || '').trim(),
+        main_image: images[0] || null,
+        gallery_images: images.slice(1),
+        status: existing?.status || 'active',
+        featured: Boolean(project.featured)
+    };
 
-    if (projectError) throw projectError;
-
-    const { error } = await supabase.from('projects').delete().eq('id', id);
-    if (error) throw error;
-
-    const imageUrls = [project.main_image, ...(project.gallery_images || [])].filter(Boolean);
-    const cleanupErrors = await cleanProjectImages(imageUrls);
-    return cleanupErrors.length
-        ? { warning: `Project deleted, but some images could not be removed: ${cleanupErrors.join('; ')}` }
-        : null;
-}
-
-function projectFactItems(project = {}) {
-    const facts = [];
-
-    if (hasProjectValue(project.category)) {
-        facts.push(['ዓይነት', escapeHtml(project.category)]);
+    try {
+        const result = project.id
+            ? await updateSupabaseProject(project.id, record)
+            : await createSupabaseProject(record);
+        if (result.error) throw result.error;
+        if (!result.data) throw new Error('The project was not saved. Please try again.');
+    } catch (error) {
+        await removeUploadedProjectImages(uploadedUrls);
+        throw error;
     }
-
-    const location = projectLocationLabel(project);
-    if (location) {
-        facts.push(['ቦታ', escapeHtml(location)]);
-    }
-
-    const price = formatProjectAmount(project.price);
-    if (price) {
-        const deal = project.negotiable === 'yes'
-            ? 'ድርድር አለው'
-            : project.negotiable === 'no'
-                ? 'ድርድር የለውም'
-                : '';
-        facts.push(['ዋጋ', `${escapeHtml(price)} ብር${deal ? ` <small>(${escapeHtml(deal)})</small>` : ''}`]);
-    }
-
-    if (hasProjectValue(project.bedrooms)) {
-        facts.push(['መኝታ ክፍል', escapeHtml(project.bedrooms)]);
-    }
-
-    if (hasProjectValue(project.showers)) {
-        facts.push(['ሻወር', escapeHtml(project.showers)]);
-    }
-
-    if (hasProjectValue(project.area)) {
-        const area = String(project.area)
-            .replace(/\s*(?:ኪሜ²|ካሬ\s*ኪሎሜትር|km²|sq\.?\s*km\.?)\s*$/i, '')
-            .trim();
-        facts.push(['ስፋት', `${escapeHtml(formatProjectAmount(area))} ኪሜ²`]);
-    }
-
-    return facts;
 }
 
 function renderProjectsGrid(projects = [], container) {
@@ -3856,10 +3822,7 @@ function renderProjectsGrid(projects = [], container) {
         const thumbnails = images.slice(1).map((image, index) => `
             <img src="${escapeHtml(image)}" alt="${escapeHtml(project.title)} photo ${index + 2}" loading="lazy">
         `).join('');
-        const facts = projectFactItems(project)
-            .map(([label, value]) => `<li><span>${label}</span><strong>${value}</strong></li>`)
-            .join('');
-        const description = hasProjectValue(project.description)
+        const description = String(project.description || '').trim()
             ? `<p class="card__text"><span class="project-card__label">ዝርዝር፡</span> ${escapeHtml(project.description)}</p>`
             : '';
 
@@ -3867,14 +3830,12 @@ function renderProjectsGrid(projects = [], container) {
         <article class="project-card">
             <div class="project-card__media">
                 ${heroImage ? `<img src="${escapeHtml(heroImage)}" alt="${escapeHtml(project.title)}" loading="lazy">` : ''}
-                <span class="project-card__tag">${escapeHtml(project.category)}</span>
                 ${thumbnails ? `<div class="project-card__thumbs" aria-label="Project photos">${thumbnails}</div>` : ''}
             </div>
             <div class="project-card__body">
-                <span class="card__eyebrow">📍 ${escapeHtml(projectLocationLabel(project))}</span>
+                <span class="card__eyebrow">📍 ${escapeHtml(project.locationLabel || project.title)}</span>
                 <h3 class="card__title">${escapeHtml(project.title)}</h3>
                 ${description}
-                ${facts ? `<ul class="project-card__facts">${facts}</ul>` : ''}
                 <a class="card__link" href="${escapeHtml(project.link || 'projects.html')}">
                     Discover project <span aria-hidden="true">→</span>
                 </a>
@@ -3903,7 +3864,8 @@ function adminFormatNumber(value) {
     return Number.isFinite(numeric) ? numeric.toLocaleString('en-US') : text;
 }
 
-/* Read and shrink a picked photo to show a local preview before upload. */
+/* Read a picked photo, shrink it and return a data URL so the image can be
+   kept in browser storage without a server. */
 function adminImageFileToDataUrl(file, maxSize = 1200, quality = 0.72) {
     return new Promise((resolve, reject) => {
         if (!file) {
@@ -3991,8 +3953,10 @@ function adminWirePhotoFields(form) {
             try {
                 const dataUrl = await adminImageFileToDataUrl(file);
                 adminPaintPhotoPreview(form, slot, dataUrl);
-            } catch (_) {
+            } catch (error) {
+                console.error('Could not read project image:', error);
                 adminPaintPhotoPreview(form, slot, '');
+                adminToast('Could not read the selected image. Please try another file.');
             }
         });
     });
@@ -4020,7 +3984,16 @@ function applySessionToShell(session) {
 
 function bindLogout() {
     document.querySelectorAll('[data-logout]').forEach((button) => {
-        button.addEventListener('click', signOut);
+        button.addEventListener('click', async () => {
+            try {
+                const { error } = await signOut();
+                if (error) throw error;
+                location.replace('./login.html');
+            } catch (error) {
+                console.error('Logout failed:', error);
+                adminToast('Could not log out. Please try again.');
+            }
+        });
     });
 }
 
@@ -4033,32 +4006,21 @@ function markActiveLink() {
 }
 
 async function initAdminShell() {
+    if (!await initAdminAuth()) return null;
+
     const { user } = await getCurrentUser();
+    if (!user) return null;
 
-    if (!user) {
-        location.replace('./login.html');
-        return null;
-    }
-
-    const { profile, error } = await getUserProfile(user.id);
-
-    if (error || !profile ||
-        !['admin', 'editor', 'viewer'].includes(profile.role)) {
-        await signOut();
-        location.replace('./login.html');
-        return null;
-    }
-
+    const { profile } = await getUserProfile(user.id);
     applySessionToShell({
         email: user.email,
-        name: profile.full_name || user.email
+        name: profile?.full_name || getUserDisplayName(user)
     });
-
     bindLogout();
     markActiveLink();
-
-    return { ...user, profile };
+    return user;
 }
+
 function setStat(id, value) {
     const el = document.getElementById(id);
     if (!el) return;
@@ -4143,6 +4105,7 @@ function initAdminCrud(config) {
     const filter = document.getElementById(config.filterId);
     const addBtn = document.getElementById(config.addBtnId);
     const refreshBtn = document.getElementById(config.refreshBtnId);
+    const resetBtn = document.getElementById(config.resetBtnId);
     const exportBtn = document.getElementById(config.exportBtnId);
     const modal = document.getElementById('crud-modal');
     const form = document.getElementById('crud-form');
@@ -4160,16 +4123,16 @@ function initAdminCrud(config) {
         try {
             items = await config.getItems();
             if (!Array.isArray(items)) items = [];
+            populateFilter();
+            render();
         } catch (error) {
-            console.error('Could not load projects:', error);
-            items = [];
+            console.error(`Could not load ${config.plural}:`, error);
             if (count) count.textContent = '';
-            tbody.innerHTML = `<tr><td colspan="6"><div class="admin-empty">ፕሮጀክቶችን መጫን አልተቻለም: ${adminEscapeHtml(error.message)}</div></td></tr>`;
-            adminToast(`ፕሮጀክቶችን መጫን አልተቻለም: ${error.message}`);
-            return;
+            const columns = tbody.closest('table')?.querySelectorAll('thead th').length || 1;
+            const message = error instanceof Error ? error.message : String(error);
+            tbody.innerHTML = `<tr><td colspan="${columns}"><div class="admin-empty">Could not load ${adminEscapeHtml(config.plural)}: ${adminEscapeHtml(message)}</div></td></tr>`;
+            adminToast(`Could not load ${config.plural}. Please try again.`);
         }
-        populateFilter();
-        render();
     }
 
     function populateFilter() {
@@ -4198,7 +4161,8 @@ function initAdminCrud(config) {
         if (count) count.textContent = `Showing ${visible.length} of ${items.length}`;
 
         if (!visible.length) {
-            tbody.innerHTML = `<tr><td colspan="6"><div class="admin-empty">No ${config.plural} found.</div></td></tr>`;
+            const columns = tbody.closest('table')?.querySelectorAll('thead th').length || 6;
+            tbody.innerHTML = `<tr><td colspan="${columns}"><div class="admin-empty">No ${config.plural} found.</div></td></tr>`;
             return;
         }
 
@@ -4247,19 +4211,21 @@ function initAdminCrud(config) {
         if (submitBtn) submitBtn.disabled = true;
 
         try {
+            const wasEditing = Boolean(editingId);
             const data = await config.readForm(form);
             if (editingId) data.id = editingId;
             if (config.validate && await config.validate(data, form) === false) return;
-            const result = await config.save(data);
-            adminToast(result?.warning || (
-                (editingId ? config.messages?.updated : config.messages?.added)
-                || `${config.singularLabel} ${editingId ? 'updated' : 'added'} successfully.`
-            ));
+            await config.save(data);
             closeModal();
             await load();
+            adminToast(
+                (wasEditing ? config.messages?.updated : config.messages?.added)
+                || `${config.singularLabel} ${wasEditing ? 'updated' : 'added'} successfully.`
+            );
         } catch (error) {
             console.error(error);
-            adminToast(`ፕሮጀክቱን ማስቀመጥ አልተቻለም: ${error.message}`);
+            const message = error instanceof Error ? error.message : String(error);
+            adminToast(`Could not save project: ${message}`);
         } finally {
             if (submitBtn) submitBtn.disabled = false;
         }
@@ -4277,19 +4243,29 @@ function initAdminCrud(config) {
         if (!item) return;
 
         if (button.dataset.action === 'edit') openModal(item);
-        if (button.dataset.action === 'delete' && confirm(`Delete "${item.title}"? This will also remove it from the official website.`)) {
+        if (button.dataset.action === 'delete' &&
+            confirm(config.deletePrompt ? config.deletePrompt(item) : `Delete "${item.title}"? This will also remove it from the official website.`)) {
             try {
-                const result = await config.remove(id);
-                adminToast(result?.warning || config.messages?.deleted || `${config.singularLabel} deleted.`);
+                await config.remove(id);
+                adminToast(config.messages?.deleted || `${config.singularLabel} deleted.`);
                 await load();
             } catch (error) {
-                console.error('Could not delete project:', error);
-                adminToast(`ፕሮጀክቱን መሰረዝ አልተቻለም: ${error.message}`);
+                console.error(`Could not delete ${config.singular}:`, error);
+                const message = error instanceof Error ? error.message : String(error);
+                adminToast(`Could not delete ${config.singularLabel}: ${message}`);
             }
         }
     });
 
     refreshBtn?.addEventListener('click', load);
+
+    resetBtn?.addEventListener('click', () => {
+        if (confirm(`Restore the original ${config.plural}? All admin edits will be removed.`)) {
+            config.reset();
+            adminToast(config.messages?.reset || `${config.singularLabel} list restored to defaults.`);
+            load();
+        }
+    });
 
     exportBtn?.addEventListener('click', () => {
         downloadJson(items, `melke-${config.plural}.json`);
@@ -4306,21 +4282,22 @@ function initAdminCrud(config) {
         if (event.key === 'Escape' && !modal.hidden) closeModal();
     });
 
+    window.addEventListener('storage', load);
+
     if (new URLSearchParams(location.search).get('add') === '1') openModal();
     load();
 }
 
 /* ---------- Projects management ---------- */
 async function initAdminProjects() {
-    const session = await initAdminShell();
-    if (!session) return;
+    if (!await initAdminShell()) return;
 
     initAdminCrud({
         singular: 'Project',
         plural: 'projects',
         singularLabel: 'ፕሮጀክት',
-        filterLabel: 'ዓይነቶች',
-        filterAllLabel: 'ሁሉም ዓይነቶች',
+        filterLabel: 'ፕሮጀክቶች',
+        filterAllLabel: 'ሁሉም ፕሮጀክቶች',
         tableBody: 'projects-table-body',
         countId: 'projects-count',
         searchId: 'project-search',
@@ -4329,7 +4306,7 @@ async function initAdminProjects() {
         refreshBtnId: 'refresh-projects-btn',
         exportBtnId: 'export-projects-btn',
         modalCopy: {
-            addTitle: 'አዲስ ፕሮጀክት ጨምር',
+            addTitle: 'ፕሮጀክት ጨምር',
             editTitle: 'ፕሮጀክት አርትዕ',
             submit: 'ፕሮጀክት አስቀምጥ'
         },
@@ -4337,61 +4314,76 @@ async function initAdminProjects() {
             added: 'ፕሮጀክቱ በተሳካ ሁኔታ ተጨምሯል።',
             updated: 'ፕሮጀክቱ በተሳካ ሁኔታ ተሻሽሏል።',
             deleted: 'ፕሮጀክቱ ተሰርዟል።',
+            reset: 'የፕሮጀክት ዝርዝሩ ወደ መጀመሪያው ተመልሷል።',
             exported: 'የፕሮጀክት ዝርዝሩ ተላክቷል።'
         },
-        getItems: getProjectList,
-        filterValue: (item) => item.category,
-        searchText: (item) => `${item.title} ${item.locationLabel || ''} ${item.location} ${item.category} ${item.description} ${item.price || ''} ${item.area || ''}`,
-        save: saveProject,
-        remove: deleteProject,
-        validate: (data) => {
-            const slots = Array.isArray(data.imageSlots) ? data.imageSlots : [];
-            const uniqueImages = new Set(slots.map((slot) => slot.file
-                ? `${slot.file.name}:${slot.file.size}:${slot.file.lastModified}`
-                : slot.url));
-            if (uniqueImages.size < 1) {
-                adminToast('ቢያንስ 1 የተለየ ስዕል ያስገቡ።');
+        getItems: async () => {
+            const { data, error } = await getAllProjectsAdmin();
+            if (error) throw error;
+            return (data || []).map(normaliseProjectRecord);
+        },
+        filterValue: (item) => item.title,
+        searchText: (item) => `${item.title} ${item.locationLabel || ''} ${item.description}`,
+        save: persistProject,
+        remove: async (id) => {
+            const { error } = await deleteSupabaseProject(id);
+            if (error) throw error;
+        },
+        deletePrompt: (item) => `Delete "${item.title}" and all properties linked to it? This cannot be undone.`,
+        validate: async (data) => {
+            const images = Array.isArray(data.images) ? data.images.filter(Boolean) : [];
+            if (new Set(images).size < 2) {
+                adminToast('ቢያንስ 2 የተለያዩ ስዕሎች ያስገቡ።');
                 return false;
             }
+
+            const { data: projects, error } = await getAllProjectsAdmin();
+            if (error) throw error;
+
+            const title = String(data.title || '').trim().toLowerCase();
+            if (!title) {
+                adminToast('የፕሮጀክት ስም ያስገቡ።');
+                return false;
+            }
+            const duplicate = (projects || []).some((item) =>
+                String(item.name || '').trim().toLowerCase() === title &&
+                String(item.id) !== String(data.id || '')
+            );
+            if (duplicate) {
+                adminToast('ይህ ፕሮጀክት አስቀድሞ አለ።');
+                return false;
+            }
+
             return true;
         },
         readForm: async (form) => {
-            const imageSlots = [];
+            const images = [];
             for (const slot of [1, 2, 3, 4]) {
                 const file = form.querySelector(`[data-image-slot="${slot}"]`)?.files?.[0];
-                const url = String(form.elements[`image${slot}`]?.value || '').trim();
                 if (file) {
-                    imageSlots.push({ file });
-                } else if (url) {
-                    imageSlots.push({ url });
+                    images.push(await adminImageFileToDataUrl(file));
+                } else {
+                    const existing = String(form.elements[`image${slot}`]?.value || '').trim();
+                    if (existing) images.push(existing);
                 }
             }
+            const cleaned = images.filter(Boolean);
 
             return {
                 title: form.elements.title.value,
-                category: form.elements.category.value,
-                location: String(form.elements.location.value || '').trim(),
-                locationLabel: String(form.elements.location.value || '').trim(),
                 description: form.elements.description.value,
-                price: form.elements.price.value,
-                negotiable: form.elements.negotiable.value,
-                bedrooms: form.elements.bedrooms.value,
-                showers: form.elements.showers.value,
-                area: form.elements.area.value,
-                imageSlots,
+                images: cleaned,
+                image: cleaned[0] || '',
+                image1: cleaned[0] || '',
+                image2: cleaned[1] || '',
+                image3: cleaned[2] || '',
+                image4: cleaned[3] || '',
                 featured: form.elements.featured.checked
             };
         },
         renderRow: (item) => {
             const images = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
             const image = images[0] || item.image || '';
-            const location = item.locationLabel || item.location;
-            const price = adminFormatNumber(item.price);
-            const deal = item.negotiable === 'yes'
-                ? 'ድርድር አለው'
-                : item.negotiable === 'no'
-                    ? 'ድርድር የለውም'
-                    : '';
 
             return `
             <tr>
@@ -4400,20 +4392,15 @@ async function initAdminProjects() {
                         ${image ? `<img src="${adminEscapeHtml(image)}" alt="" loading="lazy">` : ''}
                         <div>
                             <div class="admin-table__title">${adminEscapeHtml(item.title)}</div>
-                            <div class="admin-table__sub">${adminEscapeHtml(location)}</div>
+                            <div class="admin-table__sub">${adminEscapeHtml(item.locationLabel || item.title)}</div>
                         </div>
                     </div>
                 </td>
-                <td><span class="admin-badge">${adminEscapeHtml(item.category)}</span></td>
-                <td>${adminEscapeHtml(location)}</td>
-                <td>
-                    <div class="admin-table__title">${price ? `${adminEscapeHtml(price)} ብር` : '—'}</div>
-                    ${deal ? `<div class="admin-table__sub">${adminEscapeHtml(deal)}</div>` : ''}
-                </td>
+                <td>${item.description ? adminEscapeHtml(item.description) : '—'}</td>
                 <td><span class="admin-badge ${item.featured ? 'admin-badge--yes' : 'admin-badge--no'}">${item.featured ? 'በመነሻ ገጽ' : 'መደበኛ'}</span></td>
                 <td>
                     <div class="admin-actions">
-                        <a class="icon-btn" href="../project-details.html?slug=${encodeURIComponent(item.slug || '')}" target="_blank" rel="noopener" title="ገጹን ይመልከቱ">${ICONS.view}</a>
+                        <a class="icon-btn" href="../projects.html" target="_blank" rel="noopener" title="ገጹን ይመልከቱ">${ICONS.view}</a>
                         <button class="icon-btn" type="button" data-action="edit" data-id="${adminEscapeHtml(item.id)}" title="ፕሮጀክቱን አርትዕ">${ICONS.edit}</button>
                         <button class="icon-btn icon-btn--delete" type="button" data-action="delete" data-id="${adminEscapeHtml(item.id)}" title="ፕሮጀክቱን ሰርዝ">${ICONS.del}</button>
                     </div>
@@ -4431,8 +4418,9 @@ function initAdminProperties() {
     initAdminCrud({
         singular: 'Property',
         plural: 'properties',
-        singularLabel: 'Property',
-        filterLabel: 'types',
+        singularLabel: 'ንብረት',
+        filterLabel: 'ዓይነቶች',
+        filterAllLabel: 'ሁሉም ዓይነቶች',
         tableBody: 'properties-table-body',
         countId: 'properties-count',
         searchId: 'property-search',
@@ -4440,48 +4428,103 @@ function initAdminProperties() {
         addBtnId: 'add-property-btn',
         resetBtnId: 'reset-properties-btn',
         exportBtnId: 'export-properties-btn',
+        modalCopy: {
+            addTitle: 'ንብረት ጨምር',
+            editTitle: 'ንብረት አርትዕ',
+            submit: 'ንብረት አስቀምጥ'
+        },
+        messages: {
+            added: 'ንብረቱ በተሳካ ሁኔታ ተጨምሯል።',
+            updated: 'ንብረቱ በተሳካ ሁኔታ ተሻሽሏል።',
+            deleted: 'ንብረቱ ተሰርዟል።',
+            reset: 'የንብረት ዝርዝሩ ወደ መጀመሪያው ተመልሷል።',
+            exported: 'የንብረት ዝርዝሩ ተላክቷል።'
+        },
         getItems: getPropertyList,
         filterValue: (item) => item.type,
-        searchText: (item) => `${item.title} ${item.location} ${item.type} ${item.badge}`,
+        searchText: (item) => `${item.title} ${item.project || ''} ${item.location} ${item.type} ${item.description || ''} ${item.price || ''}`,
         save: saveProperty,
         remove: deleteProperty,
         reset: resetProperties,
-        readForm: (form) => ({
-            title: form.elements.title.value,
-            location: form.elements.location.value,
-            type: form.elements.type.value,
-            beds: form.elements.beds.value,
-            baths: form.elements.baths.value,
-            area: form.elements.area.value,
-            price: form.elements.price.value,
-            badge: form.elements.badge.value,
-            image: form.elements.image.value,
-            featured: form.elements.featured.checked
-        }),
-        renderRow: (item) => `
+        validate: (data) => {
+            const images = Array.isArray(data.images) ? data.images.filter(Boolean) : [];
+            if (new Set(images).size < 2) {
+                adminToast('ቢያንስ 2 የተለያዩ ስዕሎች ያስገቡ።');
+                return false;
+            }
+            return true;
+        },
+        readForm: async (form) => {
+            const images = [];
+            for (const slot of [1, 2, 3, 4]) {
+                const file = form.querySelector(`[data-image-slot="${slot}"]`)?.files?.[0];
+                if (file) {
+                    images.push(await adminImageFileToDataUrl(file));
+                } else {
+                    const existing = String(form.elements[`image${slot}`]?.value || '').trim();
+                    if (existing) images.push(existing);
+                }
+            }
+            const cleaned = images.filter(Boolean);
+
+            return {
+                title: form.elements.title.value,
+                project: form.elements.project.value,
+                type: form.elements.type.value,
+                location: String(form.elements.location.value || '').trim(),
+                description: form.elements.description.value,
+                price: form.elements.price.value,
+                negotiable: form.elements.negotiable.value,
+                bedrooms: form.elements.bedrooms.value,
+                showers: form.elements.showers.value,
+                area: form.elements.area.value,
+                images: cleaned,
+                image: cleaned[0] || '',
+                image1: cleaned[0] || '',
+                image2: cleaned[1] || '',
+                image3: cleaned[2] || '',
+                image4: cleaned[3] || '',
+                featured: form.elements.featured.checked
+            };
+        },
+        renderRow: (item) => {
+            const images = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
+            const image = images[0] || item.image || '';
+            const price = adminFormatNumber(item.price);
+            const deal = item.negotiable === 'yes'
+                ? 'ድርድር አለው'
+                : item.negotiable === 'no'
+                    ? 'ድርድር የለውም'
+                    : '';
+
+            return `
             <tr>
                 <td>
                     <div class="admin-table__media">
-                        <img src="${adminEscapeHtml(item.image)}" alt="" loading="lazy">
+                        ${image ? `<img src="${adminEscapeHtml(image)}" alt="" loading="lazy">` : ''}
                         <div>
                             <div class="admin-table__title">${adminEscapeHtml(item.title)}</div>
-                            <div class="admin-table__sub">${adminEscapeHtml(item.location)}</div>
+                            <div class="admin-table__sub">${adminEscapeHtml(item.location || '')}</div>
                         </div>
                     </div>
                 </td>
-                <td><span class="admin-badge">${adminEscapeHtml(item.type)}</span></td>
-                <td>${adminEscapeHtml(item.price)}</td>
-                <td><span class="admin-badge ${String(item.badge).toLowerCase().includes('sold') ? 'admin-badge--no' : 'admin-badge--yes'}">${adminEscapeHtml(item.badge)}</span></td>
-                <td><span class="admin-badge ${item.featured ? 'admin-badge--yes' : 'admin-badge--no'}">${item.featured ? 'Featured' : 'Standard'}</span></td>
+                <td><span class="admin-badge">${adminEscapeHtml(item.type || '')}</span></td>
+                <td>${adminEscapeHtml(item.project || '—')}</td>
+                <td>
+                    <div class="admin-table__title">${price ? `${adminEscapeHtml(price)} ብር` : '—'}</div>
+                    ${deal ? `<div class="admin-table__sub">${adminEscapeHtml(deal)}</div>` : ''}
+                </td>
+                <td><span class="admin-badge ${item.featured ? 'admin-badge--yes' : 'admin-badge--no'}">${item.featured ? 'በመነሻ ገጽ' : 'መደበኛ'}</span></td>
                 <td>
                     <div class="admin-actions">
-                        <a class="icon-btn" href="../property-details.html?id=${encodeURIComponent(item.id)}" target="_blank" rel="noopener" title="View on website">${ICONS.view}</a>
-                        <button class="icon-btn" type="button" data-action="edit" data-id="${adminEscapeHtml(item.id)}" title="Edit property">${ICONS.edit}</button>
-                        <button class="icon-btn icon-btn--delete" type="button" data-action="delete" data-id="${adminEscapeHtml(item.id)}" title="Delete property">${ICONS.del}</button>
+                        <a class="icon-btn" href="../property-details.html?id=${encodeURIComponent(item.id)}" target="_blank" rel="noopener" title="ገጹን ይመልከቱ">${ICONS.view}</a>
+                        <button class="icon-btn" type="button" data-action="edit" data-id="${adminEscapeHtml(item.id)}" title="ንብረቱን አርትዕ">${ICONS.edit}</button>
+                        <button class="icon-btn icon-btn--delete" type="button" data-action="delete" data-id="${adminEscapeHtml(item.id)}" title="ንብረቱን ሰርዝ">${ICONS.del}</button>
                     </div>
                 </td>
             </tr>
-        `
+        `;
+        }
     });
 }
 

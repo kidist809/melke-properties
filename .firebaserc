@@ -1,0 +1,18 @@
+{
+  "projects": {
+    "default": "melke-properties"
+  },
+  "targets": {
+    "melke-properties": {
+      "hosting": {
+        "public": [
+          "melke-properties-public"
+        ],
+        "admin": [
+          "melke-properties-admin"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

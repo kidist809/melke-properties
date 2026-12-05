@@ -3,9 +3,14 @@ import { getCompanySettings } from './supabase.js';
 let companySettings = null;
 
 function applyCompanySettings(settings) {
-    const companyName = (document.documentElement.lang === 'am'
-        ? settings.company_name_am || settings.company_name
-        : settings.company_name || settings.company_name_am)?.trim().replace(/\s+(?:Properties|ፕሮፐርቲስ)$/i, '').trim();
+    const isAmharic = document.documentElement.lang === 'am';
+    const configuredName = isAmharic
+        ? settings.company_name_am || 'መልኬ'
+        : settings.company_name || 'Melke';
+    const companyName = configuredName.trim()
+        .replace(/ሜልኬ/g, 'መልኬ')
+        .replace(/\s+(?:Properties|ፕሮፐርቲስ)$/i, '')
+        .trim();
     if (companyName) {
         document.querySelectorAll('[data-company-name]').forEach((element) => {
             element.textContent = companyName;

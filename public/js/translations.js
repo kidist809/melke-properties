@@ -163,9 +163,9 @@ export const translations = {
     hero_btn_contact: 'ያግኙን',
     
     // About Section
-    about_title: 'ስለ ሜልኬ ፕሮፐርቲስ',
+    about_title: 'ስለ መልኬ ፕሮፐርቲስ',
     about_subtitle: 'የእርስዎ የታመነ የሪል እስቴት አጋር',
-    about_description_1: 'ሜልኬ ፕሮፐርቲስ በአዲስ አበባ የሚገኝ ዋና የሪል እስቴት ኩባንያ ሲሆን በልዩ የመኖሪያ ንብረቶች እና የቅንጦት አፓርታማዎች ላይ የተካነ ነው።',
+    about_description_1: 'መልኬ ፕሮፐርቲስ በአዲስ አበባ የሚገኝ ዋና የሪል እስቴት ኩባንያ ሲሆን በልዩ የመኖሪያ ንብረቶች እና የቅንጦት አፓርታማዎች ላይ የተካነ ነው።',
     about_description_2: 'በዓመታት ልምድ እና ለድምቀት ባለን ቁርጠኝነት፣ ደንበኞቻችን በከተማው በጣም ተፈላጊ በሆኑ ቦታዎች ላይ ፍጹም ቤታቸውን እንዲያገኙ እንረዳለን።',
     about_mission_title: 'ተልዕኮ',
     about_mission_text: 'ልዩ የሪል እስቴት አገልግሎቶችን መስጠት እና ቤተሰቦች የህልም ቤታቸውን እንዲያገኙ መርዳት።',
@@ -247,7 +247,7 @@ export const translations = {
     footer_quick_links: 'ፈጣን አገናኞች',
     footer_contact: 'ያግኙን',
     footer_follow_us: 'ይከተሉን',
-    footer_copyright: '© 2024 ሜልኬ ፕሮፐርቲስ። ሁሉም መብቶች የተጠበቁ ናቸው።',
+    footer_copyright: '© 2024 መልኬ ፕሮፐርቲስ። ሁሉም መብቶች የተጠበቁ ናቸው።',
     footer_description: 'በአዲስ አበባ ፍጹም ንብረት ለማግኘት የእርስዎ የታመነ አጋር።',
     
     // Forms

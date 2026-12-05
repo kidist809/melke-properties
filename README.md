@@ -168,7 +168,38 @@ firebase deploy
 
 ## Admin Dashboard
 
-Access the admin dashboard at `/admin/login.html`
+The public website and admin panel are deployed to separate Firebase Hosting sites. The public Hosting site excludes `public/admin`, so admin pages are not served from the public website's domain.
+
+### Configure and deploy the admin site
+
+The Firebase project remains `melke-properties`; its public Hosting site is `melke-properties-public`. Create the secondary admin Hosting site once:
+
+```bash
+firebase hosting:sites:create melke-properties-admin
+firebase target:apply hosting public melke-properties-public
+firebase target:apply hosting admin melke-properties-admin
+```
+
+The deploy targets are recorded in `.firebaserc`. If `melke-properties-admin` is unavailable or you choose a different site ID, use that ID in the last command and update the `admin` target in `.firebaserc`.
+
+The admin deployment is staged from `public/admin` and `public/js` so it contains the admin panel and its required modules, not the public website. Prepare it and deploy either site independently:
+
+```bash
+node prepare-admin-hosting.js
+firebase deploy --only hosting:public
+firebase deploy --only hosting:admin
+```
+
+The admin panel is available at `https://melke-properties-admin.web.app/admin/login.html` by default. To use a custom address such as `admin.example.com`, add it to the admin Hosting site in the Firebase console and complete the DNS verification steps Firebase provides. If the public site has a custom domain, set `PUBLIC_SITE_URL` to that URL before running the staging script so admin links to the public site use the correct address.
+
+For example, in PowerShell:
+
+```powershell
+$env:PUBLIC_SITE_URL = "https://example.com"
+node prepare-admin-hosting.js
+```
+
+Both Hosting sites use this Firebase project and share its configured services.
 
 ### Default Credentials
 

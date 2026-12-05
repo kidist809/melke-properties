@@ -184,9 +184,13 @@ function updateDynamicContent() {
   const lang = getCurrentLang();
   
   // Update company name
-  const companyName = companySettings[`company_name${lang === 'am' ? '_am' : ''}`] 
-    || companySettings.company_name 
-    || 'Melke Properties';
+  const configuredName = lang === 'am'
+    ? companySettings.company_name_am || 'መልኬ'
+    : companySettings.company_name || 'Melke';
+  const companyName = configuredName.trim()
+    .replace(/ሜልኬ/g, 'መልኬ')
+    .replace(/\s+(?:Properties|ፕሮፐርቲስ)$/i, '')
+    .trim();
   
   document.querySelectorAll('[data-company-name]').forEach(el => {
     el.textContent = companyName;
